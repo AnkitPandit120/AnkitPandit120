@@ -1,16 +1,29 @@
-# Ankit Pandit
+# ![Ankit Pandit, AI product engineer](assets/workbench.svg)
 
-**AI product engineer · Developer tools and practical AI**
-
-I build software for shopkeepers in the middle of a rush and developers trying to reproduce a bug. My projects turn voice notes into shop records and browser recordings into tests someone else can run.
-
-> [!TIP]
-> **Try a real bug.** Open the [Fix Real Bugs workshop](https://ankitpandit120.github.io/fix-real-bugs/) and choose **Find the changed array item**. Run the starter, edit the code until the checks pass, then compare your fix with the [original pull request](https://github.com/simonw/tools/pull/169). ([Source](https://github.com/AnkitPandit120/fix-real-bugs))
-
-## Selected projects
-
-- **Bug to Test** turns a Chrome DevTools recording into a Playwright regression test and runs it against the broken and fixed builds. [Explore Bug to Test](https://github.com/AnkitPandit120/bug-to-test)
-- **DukaanMate** helps small shopkeepers track sales, stock, and credit. Its Rush Mode turns a spoken note into structured bookkeeping data. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
-- **LeetPulse + LeetSeek** is a Chrome extension for following friends’ LeetCode progress and finding users on contest leaderboards. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)
+One of my tools turns “sold two packs of biscuits” into a shop record. Another turns a browser recording into a test you can run against a fix.
 
 [Portfolio](https://ankitpandit.dev/) · [LinkedIn](https://www.linkedin.com/in/ankitpandit1/)
+
+## Try a bug before you scroll
+
+A JSON comparison marks the whole `items` array as changed. What path would you report so the next person can go straight to the changed value?
+
+```diff
+- {"items": [1, 2]}
++ {"items": [1, 3]}
+```
+
+<details>
+<summary>Reveal the expected result</summary>
+
+Report `items[1]` as modified. The starter reports `items`, which leaves the reader to find the changed value. The workshop also checks what happens when an item is added or removed.
+
+</details>
+
+Open the workshop, pick **Find the changed array item**, and run the starter. [Try it in Fix Real Bugs](https://ankitpandit120.github.io/fix-real-bugs/) · [See the original fix](https://github.com/simonw/tools/pull/169)
+
+## What I’ve built
+
+- **Bug to Test** runs the same generated Playwright test against a broken build and a fixed one. In the demo, both builds say “Saved.” Reloading reveals which one actually kept the change. [See the demo](https://github.com/AnkitPandit120/bug-to-test#try-it)
+- **DukaanMate** gives shopkeepers a voice-entry mode for busy hours and a dashboard for sales, stock, and customer credit. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
+- **LeetPulse + LeetSeek** puts LeetCode friend tracking and contest leaderboard search in one Chrome extension. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)

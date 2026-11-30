@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title description">
+  <title id="title">Ankit Pandit · AI product engineer</title>
+  <desc id="description">A voice waveform and a browser error feed into a small circuit, which leads to a structured record and a passing test.</desc>
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FF694A"/>
+      <stop offset=".47" stop-color="#7459FF"/>
+      <stop offset="1" stop-color="#83F7B9"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".78" cy=".45" r=".7">
+      <stop stop-color="#24264C"/>
+      <stop offset="1" stop-color="#11131E"/>
+    </radialGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8A8FFF"/>
+      <stop offset="1" stop-color="#D3FF81"/>
+    </linearGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <path d="M 23 0 H 0 V 23" fill="none" stroke="#9B9ED4" stroke-opacity=".17"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="958" height="308" rx="19"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="960" height="310" fill="url(#light)"/>
+    <rect x="389" width="571" height="310" fill="url(#grid)" opacity=".62"/>
+    <path d="M389 0V310" stroke="#B9BDF3" stroke-opacity=".15"/>
+    <path d="M390 266H960" stroke="#B9BDF3" stroke-opacity=".15"/>
+    <path d="M390 44H960" stroke="#B9BDF3" stroke-opacity=".15"/>
+    <rect width="7" height="310" fill="url(#edge)"/>
+  </g>
+  <rect x="1" y="1" width="958" height="308" rx="19" fill="none" stroke="#7C80A0" stroke-opacity=".5" stroke-width="2"/>
+
+  <text x="47" y="115" fill="#F5F3FF" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="700" letter-spacing="-4">Ankit</text>
+  <text x="47" y="193" fill="#F5F3FF" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="700" letter-spacing="-4">Pandit</text>
+  <text x="51" y="247" fill="#CCFFC1" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="600" letter-spacing="1">AI PRODUCT ENGINEER</text>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M552 106h49l20 28h18" stroke="#9BA1FF" stroke-width="2"/>
+    <path d="M552 204h49l20-28h18" stroke="#FF8C9D" stroke-width="2"/>
+    <path d="M735 134h23l20-28h27M735 176h23l20 28h27" stroke="#CFFF97" stroke-width="2"/>
+    <path d="M579 106V80h32M579 204v26h32M780 104V79h23M780 205v26h23" stroke="#9297BF" stroke-opacity=".32" stroke-width="1.5"/>
+    <path d="M470 155h76M805 155h75" stroke="#B9BDF3" stroke-opacity=".27" stroke-dasharray="3 8"/>
+  </g>
+
+  <g>
+    <rect x="455" y="72" width="97" height="68" rx="11" fill="#1A1C32" stroke="#8A8FFF" stroke-width="1.5"/>
+    <path d="M471 106h8l5-11 7 23 7-31 8 38 8-29 6 17 5-7h10" fill="none" stroke="#B1B6FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="455" y="170" width="97" height="68" rx="11" fill="#211C33" stroke="#F5839A" stroke-width="1.5"/>
+    <rect x="476" y="187" width="55" height="34" rx="4" fill="none" stroke="#FF9AAA" stroke-width="2"/>
+    <path d="M477 195h53m-31 6 9 9m0-9-9 9" fill="none" stroke="#FF9AAA" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="482" cy="191" r="1" fill="#FF9AAA"/>
+    <circle cx="486" cy="191" r="1" fill="#FF9AAA"/>
+  </g>
+
+  <g>
+    <rect x="639" y="113" width="96" height="84" rx="13" fill="#101320" stroke="url(#trace)" stroke-width="2"/>
+    <rect x="648" y="122" width="78" height="66" rx="8" fill="none" stroke="#D7D9F1" stroke-opacity=".2"/>
+    <path d="M671 141h10l12 28h10m-32 0h10l12-28h10" fill="none" stroke="url(#trace)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="667" cy="141" r="3" fill="#A5ABFF"/>
+    <circle cx="667" cy="169" r="3" fill="#FF99A9"/>
+    <circle cx="707" cy="141" r="3" fill="#CEFFA3"/>
+    <circle cx="707" cy="169" r="3" fill="#CEFFA3"/>
+    <path d="M670 108v-6m11 6v-6m12 6v-6m11 6v-6m-34 100v6m11-6v6m12-6v6m11-6v6" stroke="#9DA2CD" stroke-opacity=".55" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#1B2A2C" stroke="#C6F997" stroke-width="1.5">
+    <rect x="805" y="72" width="97" height="68" rx="11"/>
+    <rect x="805" y="170" width="97" height="68" rx="11"/>
+  </g>
+  <g fill="none" stroke="#D3FFA8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <rect x="835" y="86" width="38" height="40" rx="4"/>
+    <path d="M842 96h24m-24 10h24m-24 10h17"/>
+    <path d="m837 194-9 10 9 10m33-20 9 10-9 10m-24-9 6 6 10-13" stroke-width="2.5"/>
+  </g>
+</svg>
