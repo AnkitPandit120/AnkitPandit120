@@ -27,3 +27,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - **Bug to Test** runs the same generated Playwright test against a broken build and a fixed one. In the demo, both builds say “Saved.” Reloading reveals which one actually kept the change. [See the demo](https://github.com/AnkitPandit120/bug-to-test#try-it)
 - **DukaanMate** gives shopkeepers a voice-entry mode for busy hours and a dashboard for sales, stock, and customer credit. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
 - **LeetPulse + LeetSeek** puts LeetCode friend tracking and contest leaderboard search in one Chrome extension. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)
+
+## Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake.svg">
+  <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake.svg">
+</picture>
