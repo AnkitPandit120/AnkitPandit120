@@ -1,4 +1,4 @@
-# ![Ankit Pandit, AI product engineer](assets/workbench.svg)
+# ![Ankit Pandit, AI product engineer](assets/architectural-banner.png)
 
 One of my tools turns “sold two packs of biscuits” into a shop record. Another turns a browser recording into a test you can run against a fix.
 
