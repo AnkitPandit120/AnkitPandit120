@@ -1,4 +1,6 @@
-# ![Ankit Pandit, AI product engineer](assets/dotted-banner.svg)
+# [![Ankit Pandit, AI product engineer](assets/transparent-banner.svg)](https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/main/assets/transparent-banner.svg "Open the interactive banner")
+
+[Open the interactive banner](https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/main/assets/transparent-banner.svg)
 
 One of my tools turns “sold two packs of biscuits” into a shop record. Another turns a browser recording into a test you can run against a fix.
 
