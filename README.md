@@ -33,7 +33,7 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 ## Contribution snake
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake.svg">
-  <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/output/snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
+  <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
 </picture>
