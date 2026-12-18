@@ -34,11 +34,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- activity:start -->
 
+- Commented on [harsha6107/mcp-hitl-guard#52](https://github.com/harsha6107/mcp-hitl-guard/issues/52) · 2026-12-18
+- Opened pull request [esploro-group/autoxgb#166](https://github.com/esploro-group/autoxgb/pull/166) · 2026-12-18
+- Commented on [esploro-group/autoxgb#164](https://github.com/esploro-group/autoxgb/issues/164) · 2026-12-18
 - Opened pull request [AnkitPandit120/game-regression-testing#1](https://github.com/AnkitPandit120/game-regression-testing/pull/1) · 2026-12-07
 - Pushed to [AnkitPandit120/video-sfx-designer](https://github.com/AnkitPandit120/video-sfx-designer/commit/e3a8b0bfc63ed3b695a073b273eddc3d43fee3ce) · 2026-12-07
-- Opened issue [yacuo/skillkey-desktop#7](https://github.com/yacuo/skillkey-desktop/issues/7) · 2026-12-03
-- Published a release in [AnkitPandit120/video-sfx-designer](https://github.com/AnkitPandit120/video-sfx-designer/releases) · 2026-12-03
-- Opened issue [yacuo/skillkey-desktop#2](https://github.com/yacuo/skillkey-desktop/issues/2) · 2026-12-02
 
 <!-- activity:end -->
 
