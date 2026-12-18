@@ -30,6 +30,18 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - **DukaanMate** gives shopkeepers a voice-entry mode for busy hours and a dashboard for sales, stock, and customer credit. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
 - **LeetPulse + LeetSeek** puts LeetCode friend tracking and contest leaderboard search in one Chrome extension. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)
 
+## Latest GitHub activity
+
+<!-- activity:start -->
+
+- Opened pull request [AnkitPandit120/game-regression-testing#1](https://github.com/AnkitPandit120/game-regression-testing/pull/1) · 2026-12-07
+- Pushed to [AnkitPandit120/video-sfx-designer](https://github.com/AnkitPandit120/video-sfx-designer/commit/e3a8b0bfc63ed3b695a073b273eddc3d43fee3ce) · 2026-12-07
+- Opened issue [yacuo/skillkey-desktop#7](https://github.com/yacuo/skillkey-desktop/issues/7) · 2026-12-03
+- Published a release in [AnkitPandit120/video-sfx-designer](https://github.com/AnkitPandit120/video-sfx-designer/releases) · 2026-12-03
+- Opened issue [yacuo/skillkey-desktop#2](https://github.com/yacuo/skillkey-desktop/issues/2) · 2026-12-02
+
+<!-- activity:end -->
+
 ## Contribution snake
 
 <picture>
