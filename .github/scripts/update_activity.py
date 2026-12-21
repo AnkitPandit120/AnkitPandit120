@@ -2,13 +2,14 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
-START = "<!-- activity:start -->"
-END = "<!-- activity:end -->"
+import profile_visuals as visuals
+
+
 LIMIT = 5
-REPO_NAME = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
 EVENT_LABELS = {
     ("CreateEvent", "repository"): "Created",
     ("ForkEvent", None): "Forked",
@@ -75,7 +76,7 @@ def render_activity(events, profile_repo):
     pushed_repos = set()
     for event in sorted(events, key=lambda event: event["created_at"], reverse=True):
         repo = event["repo"]["name"]
-        if not event["public"] or not REPO_NAME.fullmatch(repo):
+        if not event["public"] or not visuals.REPO_NAME.fullmatch(repo):
             continue
         if repo.lower() == profile_repo.lower():
             continue
@@ -92,18 +93,47 @@ def render_activity(events, profile_repo):
     return "\n".join(lines) or "No recent public activity to show."
 
 
+def replace_section(readme, name, section):
+    start = f"<!-- {name}:start -->"
+    end = f"<!-- {name}:end -->"
+    before, start_marker, remainder = readme.partition(start)
+    _, end_marker, after = remainder.partition(end)
+    if not start_marker or not end_marker or readme.count(start) != 1 or readme.count(end) != 1:
+        raise SystemExit(f"Expected exactly one pair of {name} markers in README.md")
+    return f"{before}{start}\n\n{section}\n\n{end}{after}"
+
+
 def main():
     readme = Path("README.md")
     original = readme.read_text(encoding="utf-8")
-    before, start_marker, remainder = original.partition(START)
-    _, end_marker, after = remainder.partition(END)
-    if not start_marker or not end_marker or original.count(START) != 1 or original.count(END) != 1:
-        raise SystemExit("Expected exactly one pair of activity markers in README.md")
-
+    updated = original
     profile_repo = os.environ["GITHUB_REPOSITORY"]
-    events = fetch_events(profile_repo, os.environ.get("GITHUB_TOKEN"))
-    section = render_activity(events, profile_repo)
-    updated = f"{before}{START}\n\n{section}\n\n{END}{after}"
+    user = profile_repo.split("/")[0]
+    token = os.environ.get("GITHUB_TOKEN")
+    unavailable = (URLError, TimeoutError, KeyError, TypeError, ValueError)
+
+    try:
+        events = fetch_events(profile_repo, token)
+        updated = replace_section(updated, "activity", render_activity(events, profile_repo))
+        updated = replace_section(updated, "commits", visuals.recent_commits(events, profile_repo, token))
+    except unavailable as error:
+        print(f"::warning::Could not refresh all GitHub activity ({type(error).__name__})")
+
+    try:
+        repos = visuals.public_repositories(user, token)
+        days = visuals.calendar_days(user)
+        totals = visuals.github_totals(user, min(days), token)
+        visuals.write_visual("assets/github-overview.svg", visuals.github_card(repos, days, totals))
+    except unavailable as error:
+        print(f"::warning::Could not refresh GitHub analytics ({type(error).__name__})")
+
+    try:
+        leetcode = visuals.leetcode()
+        updated = replace_section(updated, "leetcode", visuals.recent_solves(leetcode))
+        visuals.write_visual("assets/leetcode-progress.svg", visuals.leetcode_card(leetcode))
+    except unavailable as error:
+        print(f"::warning::Could not refresh LeetCode progress ({type(error).__name__})")
+
     if updated != original:
         readme.write_text(updated, encoding="utf-8")
 

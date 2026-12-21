@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 137" width="800" height="137" role="img" aria-labelledby="title desc">
+<title id="title">LeetCode progress for techsfc</title>
+<desc id="desc">232 all, 138 easy, 86 medium, 8 hard</desc>
+<rect x=".5" y=".5" width="799" height="136" rx="17" fill="#101827" stroke="#334258"/>
+<g font-family="system-ui, sans-serif">
+<text x="28" y="38" font-size="23" fill="#eaf1ff" font-weight="700">Problems solved</text>
+<text x="28" y="92" font-size="46" fill="#ffc478" font-weight="700">232</text>
+<text x="220" y="77" font-size="17" fill="#6cebd0" font-weight="700">Easy  ·  138</text>
+<rect x="220.00" y="99" width="328.34" height="10" fill="#6cebd0"/>
+<text x="404" y="77" font-size="17" fill="#ffc478" font-weight="700">Medium  ·  86</text>
+<rect x="548.34" y="99" width="204.62" height="10" fill="#ffc478"/>
+<text x="588" y="77" font-size="17" fill="#ff8da6" font-weight="700">Hard  ·  8</text>
+<rect x="752.97" y="99" width="19.03" height="10" fill="#ff8da6"/>
+</g>
+</svg>

@@ -30,15 +30,31 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - **DukaanMate** gives shopkeepers a voice-entry mode for busy hours and a dashboard for sales, stock, and customer credit. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
 - **LeetPulse + LeetSeek** puts LeetCode friend tracking and contest leaderboard search in one Chrome extension. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)
 
+## GitHub analytics
+
+[![Contribution heatmap, streaks, commits, pull requests, issues, repository stars, and primary languages](assets/github-overview.svg)](https://github.com/AnkitPandit120?tab=overview)
+
+## Recent commits
+
+<!-- commits:start -->
+
+- [Add a skill for writing architecture decision records](https://github.com/AnkitPandit120/agent-toolbelt/commit/a6947486326202bbec6d399b14c853934c205f5f) · `AnkitPandit120/agent-toolbelt` · 2026-12-21
+- [Add data validation and import fixes to Ankit Pandit’s profile](https://github.com/AnkitPandit120/talent/commit/666a966bd9b9ed8f2cc838b81bc2f03f2f9752df) · `AnkitPandit120/talent` · 2026-12-21
+- [Add LinkedIn contact to Ankit Pandit’s talent profile](https://github.com/AnkitPandit120/talent/commit/f4fc3111a13c51c99ead42ae5f94c1cd7aee5908) · `AnkitPandit120/talent` · 2026-12-21
+- [Add Ankit Pandit to the Esploro Talent directory](https://github.com/AnkitPandit120/talent/commit/99d7783eecedf695ad68bd9cb38446fb6848a412) · `AnkitPandit120/talent` · 2026-12-21
+- [Include zero in healthcare comorbidity categories](https://github.com/AnkitPandit120/autoxgb/commit/4b239b18ee73de105561c6e26af6d28fd2648854) · `AnkitPandit120/autoxgb` · 2026-12-21
+
+<!-- commits:end -->
+
 ## Latest GitHub activity
 
 <!-- activity:start -->
 
-- Commented on [walidboulanouar/freefall#2528](https://github.com/walidboulanouar/freefall/issues/2528) · 2026-12-20
-- Opened pull request [123wzx515/t10-novel-reader#12](https://github.com/123wzx515/t10-novel-reader/pull/12) · 2026-12-20
-- Opened pull request [mettakin/mettakin#64](https://github.com/mettakin/mettakin/pull/64) · 2026-12-20
-- Commented on [123wzx515/t10-novel-reader#11](https://github.com/123wzx515/t10-novel-reader/issues/11) · 2026-12-20
-- Opened issue [123wzx515/t10-novel-reader#11](https://github.com/123wzx515/t10-novel-reader/issues/11) · 2026-12-20
+- Commented on [repowise-dev/repowise#7774](https://github.com/repowise-dev/repowise/issues/7774) · 2026-12-21
+- Opened pull request [metraflaxtech-png/agent-toolbelt#140](https://github.com/metraflaxtech-png/agent-toolbelt/pull/140) · 2026-12-21
+- Commented on [metraflaxtech-png/agent-toolbelt#13](https://github.com/metraflaxtech-png/agent-toolbelt/issues/13) · 2026-12-21
+- Opened pull request [esploro-group/talent#99](https://github.com/esploro-group/talent/pull/99) · 2026-12-21
+- Opened pull request [esploro-group/talent#98](https://github.com/esploro-group/talent/pull/98) · 2026-12-21
 
 <!-- activity:end -->
 
@@ -49,3 +65,19 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
   <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
 </picture>
+
+## LeetCode
+
+[![LeetCode problems solved by difficulty](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
+
+**Recent accepted solutions**
+
+<!-- leetcode:start -->
+
+- [Permutation Sequence](https://leetcode.com/problems/permutation-sequence/) · Dec 19, 2026
+- [Triangle](https://leetcode.com/problems/triangle/) · Nov 02, 2026
+- [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) · Sep 03, 2026
+- [Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · Aug 25, 2026
+- [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) · Aug 13, 2026
+
+<!-- leetcode:end -->
