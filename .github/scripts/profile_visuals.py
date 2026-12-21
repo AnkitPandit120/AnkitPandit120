@@ -427,13 +427,5 @@ def recent_solves(data):
     ]
 
 
-def render_solve_links(solves):
-    rows = [
-        f"- [{markdown_text(title)}]({url}) · {solved:%b %d, %Y}"
-        for title, url, solved in solves
-    ]
-    return "\n".join(rows) or "No recent accepted submissions to show."
-
-
 def write_visual(path, svg):
     Path(path).write_text(svg, encoding="utf-8")

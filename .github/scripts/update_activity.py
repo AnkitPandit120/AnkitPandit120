@@ -131,7 +131,6 @@ def main():
 
     try:
         leetcode = visuals.leetcode()
-        updated = replace_section(updated, "leetcode", visuals.render_solve_links(visuals.recent_solves(leetcode)))
         visuals.write_visual("assets/leetcode-progress.svg", visuals.leetcode_card(leetcode))
     except unavailable as error:
         print(f"::warning::Could not refresh LeetCode progress ({type(error).__name__})")
