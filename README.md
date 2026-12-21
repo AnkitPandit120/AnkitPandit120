@@ -44,7 +44,7 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 ## Recent commits
 
-![Terminal view of recent public GitHub commits](assets/recent-commits.svg)
+![Animated pixel-art workstation displaying recent public GitHub commits](assets/recent-commits.svg)
 
 <details>
 <summary>Open individual commits</summary>
@@ -75,7 +75,7 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 ## LeetCode
 
-[![LeetCode practice log with difficulty bars, max streak, and latest streak](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
+[![LeetCode progress ring, difficulty bars, max streak, latest streak, and recent accepted solutions](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
 
 <details>
 <summary>Open recent LeetCode problems</summary>

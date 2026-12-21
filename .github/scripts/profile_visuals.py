@@ -17,6 +17,7 @@ REPO_NAME = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
 LEETCODE_USER = "techsfc"
 LEETCODE_QUERY = """
 query($user: String!) {
+  allQuestionsCount { difficulty count }
   matchedUser(username: $user) {
     submitStatsGlobal { acSubmissionNum { difficulty count submissions } }
     userCalendar { activeYears }
@@ -256,6 +257,7 @@ def leetcode_card(data):
     }
     total = stats["All"]["count"]
     accepted = stats["All"]["submissions"]
+    catalog = {entry["difficulty"]: entry["count"] for entry in data["allQuestionsCount"]}
     longest, latest = submission_streaks(data["activeDays"])
     days = data["activeDays"]
     dates = "No recorded activity"
@@ -272,28 +274,28 @@ def leetcode_card(data):
         '<path d="M34 29l7 7-7 7m11 0h12" fill="none" stroke="#76f2c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
         svg_text(72, 43, "LeetCode practice log", 22, weight=700),
         svg_text(658, 42, "@techsfc", 15, muted),
-        svg_text(29, 109, "PROBLEMS SOLVED", 16, muted),
-        svg_text(27, 163, f"{total:,}", 53, mint, 700),
-        svg_text(29, 194, f"{accepted:,} accepted submissions", 15, muted),
+        '<circle cx="145" cy="136" r="48" fill="none" stroke="#29364b" stroke-width="7"/>',
+        (
+            '<circle cx="145" cy="136" r="48" pathLength="100" fill="none" stroke="#76f2c9" '
+            f'stroke-width="7" stroke-linecap="round" stroke-dasharray="{100 * total / max(catalog["All"], 1):.2f} 100" '
+            'transform="rotate(-90 145 136)"/>'
+        ),
+        f'<g text-anchor="middle">{svg_text(145, 145, f"{total:,}", 33, mint, 700)}'
+        f'{svg_text(145, 165, f"/ {catalog["All"]:,} solved", 11, muted)}</g>',
+        svg_text(43, 207, f"{accepted:,} accepted submissions", 14, muted),
     ]
 
     levels = ("Easy", "Medium", "Hard")
-    max_count = max(1, *(stats[level]["count"] for level in levels))
     for index, (level, color) in enumerate(zip(levels, (mint, "#ffd383", "#ff8ea4"))):
         count = stats[level]["count"]
-        y = 105 + index * 38
+        available = catalog[level]
+        y = 99 + index * 39
         body.extend([
-            svg_text(330, y + 12, level, 16, muted),
-            svg_text(722, y + 12, f"{count:,}", 16, color, 700),
+            svg_text(301, y + 12, level, 15, muted),
+            f'<g text-anchor="end">{svg_text(755, y + 12, f"{count:,} / {available:,}", 15, color, 700)}</g>',
+            f'<rect x="393" y="{y + 3}" width="243" height="8" rx="4" fill="#29364b"/>',
+            f'<rect x="393" y="{y + 3}" width="{243 * count / max(available, 1):.2f}" height="8" rx="4" fill="{color}"/>',
         ])
-        segments = 20
-        filled = segments * count / max_count
-        for segment in range(segments):
-            x = 414 + segment * 14
-            body.append(f'<rect x="{x}" y="{y}" width="10" height="11" rx="1" fill="#29364b"/>')
-            width = 10 * min(1, max(0, filled - segment))
-            if width:
-                body.append(f'<rect x="{x}" y="{y}" width="{width:.2f}" height="11" rx="1" fill="{color}"/>')
 
     def duration(length):
         return f"{length} day" if length == 1 else f"{length} days"
@@ -403,29 +405,104 @@ def render_commit_links(commits):
 
 
 def commit_card(commits):
-    muted, mint, violet = "#b4bed4", "#76f2c9", "#bba8ff"
-    body = [
-        '<rect x="28" y="25" width="744" height="91" rx="10" fill="#101e3b"/>',
-        '<path d="M390 116l74-59 49 38 57-48 51 42 73-34 78 61Z" fill="#293d6b"/>',
-        '<path d="M467 116l68-40 59 32 63-36 74 44Z" fill="#354875"/>',
-        '<circle cx="708" cy="52" r="16" fill="#ffdfad"/>',
-        '<path d="M47 60l8 8-8 8m13 0h12" fill="none" stroke="#76f2c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
-        svg_text(90, 75, "Recent commits", 25, weight=700),
-        svg_text(91, 97, "Public GitHub activity", 14, muted),
-    ]
+    muted, mint, violet = "#a7bdd7", "#83edde", "#c4aeff"
+    body = ["""
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          .fan-blades {animation:fan-spin var(--spin) linear infinite}
+          .desk-note {animation:note-wobble 4s ease-in-out infinite}
+          .terminal-caret {animation:cursor-breathe 2s ease-in-out infinite}
+          .commit-feed {animation:commit-scroll 28s steps(var(--commit-lines),end) infinite}
+        }
+        @keyframes fan-spin {to {transform:rotate(360deg)}}
+        @keyframes note-wobble {
+          0%, 100% {transform:translateY(0)}
+          50% {transform:translateY(-6px) rotate(-1deg)}
+        }
+        @keyframes cursor-breathe {50% {opacity:.25}}
+        @keyframes commit-scroll {to {transform:translateY(var(--commit-distance))}}
+        .desk-note {transform-origin:128px 202px}
+      </style>
+      <defs>
+        <clipPath id="commit-screen"><rect x="270" y="96" width="471" height="153"/></clipPath>
+        <path id="desk-fan-blade" d="M0-4L-3-9L-2-15H5L9-10L5-5Z"/>
+        <g id="desk-fan-rotor" fill="#8fe2ec">
+          <use href="#desk-fan-blade"/>
+          <use href="#desk-fan-blade" transform="rotate(90)"/>
+          <use href="#desk-fan-blade" transform="rotate(180)"/>
+          <use href="#desk-fan-blade" transform="rotate(270)"/>
+        </g>
+      </defs>
+      <g aria-hidden="true">
+        <rect x="13" y="13" width="774" height="405" rx="12" fill="#181d36"/>
+        <path d="M13 335H787V418H13Z" fill="#1a2138"/>
+        <path d="M13 386H787M13 405H787M90 386v19m129 0v13m98-32v19m110 0v13m102-32v19m106 0v13m135-32v19" stroke="#30334a" stroke-width="2"/>
+        <rect x="32" y="34" width="221" height="210" fill="#282e50" stroke="#333c61" stroke-width="5"/>
+        <path d="M39 42H246V219H39Z" fill="#151e3a"/>
+        <path d="M39 112l35-16 42 10 38-31 38 1 54-21v45l-42 15-45 7-34 16-48 4-38 23Z" fill="#20364e"/>
+        <path d="M39 151l42-25 39 18 36-39 62 49 28-20v85H39Z" fill="#334773"/>
+        <path d="M39 175l30 5 39-22 48 15 45-18 45 12v52H39Z" fill="#243553"/>
+        <path d="M39 205h207v14H39Z" fill="#1c2945"/>
+        <path d="M145 42v177M39 122h207" stroke="#2b3756" stroke-width="6"/>
+        <path d="M196 58h16v4h4v16h-4v4h-16v-4h-4V62h4Z" fill="#ffd9ab"/>
+        <path d="M60 65h3v3h-3zm34 18h2v2h-2zm35-19h3v3h-3zm36 27h3v3h-3zm64-24h3v3h-3z" fill="#c1ccd8"/>
+        <path d="M46 344h710v15H46Z" fill="#78514a"/>
+        <path d="M46 344h710v4H46Z" fill="#b07c64"/>
+        <path d="M68 359h9v30h-9zm658 0h9v30h-9z" fill="#654243"/>
+        <path d="M82 344v-14h35v14zm95 0v-14h35v14z" fill="#10172a"/>
+        <rect x="62" y="249" width="170" height="90" rx="4" fill="#111a2d" stroke="#515d7d" stroke-width="3"/>
+        <path d="M73 260h148v60H73Z" fill="#17243e" stroke="#344460"/>
+        <path d="M76 323h77v5H76zm112 0h24v5h-24z" fill="#354869"/>
+        <path d="M195 323h17v3h-17z" fill="#a789f7"/>
+        <path d="M68 254h8v2h-8zm149 0h8v2h-8zm-149 77h8v2h-8zm149 0h8v2h-8z" fill="#a1abbb"/>
+        <path d="M246 279h5v50h-5zm5 18h8v6h-8z" fill="#506288"/>
+        <path d="M698 344v-24h23v24zm3-29h17v6h-17z" fill="#bd8d70"/>
+        <path d="M708 317v-21m0 13l-10-8m10 2l9-13" stroke="#70b8a2" stroke-width="3" fill="none"/>
+      </g>
+    """.rstrip()]
+    for x, pace in ((111, "1.55s"), (182, "1.8s")):
+        body.append(f"""
+        <g transform="translate({x} 290)" aria-hidden="true">
+          <circle r="23" fill="#101a2e" stroke="#5e81af" stroke-width="2"/>
+          <circle r="19" fill="none" stroke="#344e70" stroke-width="2"/>
+          <g class="fan-blades" style="--spin:{pace}"><use href="#desk-fan-rotor"/></g>
+          <circle r="4" fill="#415e83" stroke="#bbd9e9" stroke-width="1"/>
+        </g>
+        """.rstrip())
+    body.extend([
+        '<g class="desk-note"><path d="M47 182H198V217H99L90 226V217H47Z" fill="#f2dfba" stroke="#c4956f" stroke-width="2"/>',
+        svg_text(57, 197, "Not for Chinese", 12, "#514252", 700),
+        svg_text(57, 211, "Honeypot", 12, "#845055", 700),
+        '</g>',
+        '<path d="M484 303h49v25h30v15H454v-15h30Z" fill="#3c4565"/>',
+        '<rect x="251" y="46" width="508" height="265" rx="8" fill="#343d61" stroke="#5b6d97" stroke-width="2"/>',
+        '<rect x="262" y="57" width="486" height="233" rx="3" fill="#0c1428"/>',
+        '<path d="M262 87H748" stroke="#283955"/>',
+        '<circle cx="276" cy="72" r="3" fill="#f58a91"/><circle cx="287" cy="72" r="3" fill="#ffd9ab"/><circle cx="298" cy="72" r="3" fill="#83edde"/>',
+        svg_text(310, 76, "ankit@workstation / recent commits", 11, muted),
+    ])
     if not commits:
-        body.append(svg_text(28, 153, "No recent public commits to show", 15, muted))
-    for index, commit in enumerate(commits):
-        y = 132 + index * 53
-        body.extend([
-            f'<rect x="28" y="{y}" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>',
-            svg_text(42, y + 19, commit.sha[:7], 14, mint, 700),
-            svg_text(122, y + 19, shorten(commit.subject, 72), 14, weight=600),
-            svg_text(122, y + 37, shorten(commit.repo.split("/", 1)[1], 48), 12, violet),
-            svg_text(651, y + 37, commit.date, 12, muted),
-        ])
-    description = ". ".join(commit.subject for commit in commits) or "No recent public commits"
-    return card(152 + 53 * max(1, len(commits)), "Recent commits", description, body, "ui-monospace, monospace")
+        body.append(svg_text(274, 122, "No recent public commits to show", 13, muted))
+    if commits:
+        body.append(
+            '<g clip-path="url(#commit-screen)">'
+            f'<g class="commit-feed" style="--commit-lines:{len(commits)};--commit-distance:-{30 * len(commits)}px">'
+        )
+        for index, commit in enumerate(commits + commits):
+            y = 111 + index * 30
+            body.extend([
+                svg_text(274, y, commit.sha[:7], 11, mint, 700),
+                svg_text(335, y, shorten(commit.subject, 60), 11, weight=600),
+                svg_text(335, y + 12, shorten(commit.repo.split("/", 1)[1], 40), 10, violet),
+                svg_text(664, y + 12, commit.date, 10, muted),
+            ])
+        body.append('</g></g>')
+    body.extend([
+        svg_text(274, 272, "❯", 14, mint, 700),
+        '<rect class="terminal-caret" x="289" y="263" width="7" height="12" fill="#83edde"/>',
+    ])
+    description = "Animated pixel-art workstation. " + (". ".join(commit.subject for commit in commits) or "No recent public commits")
+    return card(432, "Recent commits", description, body, "ui-monospace, monospace")
 
 
 def recent_solves(data):

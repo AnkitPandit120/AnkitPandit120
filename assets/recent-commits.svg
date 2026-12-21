@@ -1,40 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 417" width="800" height="417" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" width="800" height="432" role="img" aria-labelledby="title desc">
 <title id="title">Recent commits</title>
-<desc id="desc">fix(mcp): deduplicate decision evidence references. Add a skill for writing architecture decision records. Add data validation and import fixes to Ankit Pandit’s profile. Add LinkedIn contact to Ankit Pandit’s talent profile. Add Ankit Pandit to the Esploro Talent directory</desc>
-<rect x=".5" y=".5" width="799" height="416" rx="17" fill="#101827" stroke="#334258"/>
+<desc id="desc">Animated pixel-art workstation. fix(mcp): deduplicate decision evidence references. Add a skill for writing architecture decision records. Add data validation and import fixes to Ankit Pandit’s profile. Add LinkedIn contact to Ankit Pandit’s talent profile. Add Ankit Pandit to the Esploro Talent directory</desc>
+<rect x=".5" y=".5" width="799" height="431" rx="17" fill="#101827" stroke="#334258"/>
 <g font-family="ui-monospace, monospace">
-<rect x="28" y="25" width="744" height="91" rx="10" fill="#101e3b"/>
-<path d="M390 116l74-59 49 38 57-48 51 42 73-34 78 61Z" fill="#293d6b"/>
-<path d="M467 116l68-40 59 32 63-36 74 44Z" fill="#354875"/>
-<circle cx="708" cy="52" r="16" fill="#ffdfad"/>
-<path d="M47 60l8 8-8 8m13 0h12" fill="none" stroke="#76f2c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="90" y="75" font-size="25" fill="#eaf1ff" font-weight="700">Recent commits</text>
-<text x="91" y="97" font-size="14" fill="#b4bed4" font-weight="500">Public GitHub activity</text>
-<rect x="28" y="132" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>
-<text x="42" y="151" font-size="14" fill="#76f2c9" font-weight="700">1ae25ba</text>
-<text x="122" y="151" font-size="14" fill="#eaf1ff" font-weight="600">fix(mcp): deduplicate decision evidence references</text>
-<text x="122" y="169" font-size="12" fill="#bba8ff" font-weight="500">repowise</text>
-<text x="651" y="169" font-size="12" fill="#b4bed4" font-weight="500">2026-12-21</text>
-<rect x="28" y="185" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>
-<text x="42" y="204" font-size="14" fill="#76f2c9" font-weight="700">a694748</text>
-<text x="122" y="204" font-size="14" fill="#eaf1ff" font-weight="600">Add a skill for writing architecture decision records</text>
-<text x="122" y="222" font-size="12" fill="#bba8ff" font-weight="500">agent-toolbelt</text>
-<text x="651" y="222" font-size="12" fill="#b4bed4" font-weight="500">2026-12-21</text>
-<rect x="28" y="238" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>
-<text x="42" y="257" font-size="14" fill="#76f2c9" font-weight="700">666a966</text>
-<text x="122" y="257" font-size="14" fill="#eaf1ff" font-weight="600">Add data validation and import fixes to Ankit Pandit’s profile</text>
-<text x="122" y="275" font-size="12" fill="#bba8ff" font-weight="500">talent</text>
-<text x="651" y="275" font-size="12" fill="#b4bed4" font-weight="500">2026-12-21</text>
-<rect x="28" y="291" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>
-<text x="42" y="310" font-size="14" fill="#76f2c9" font-weight="700">f4fc311</text>
-<text x="122" y="310" font-size="14" fill="#eaf1ff" font-weight="600">Add LinkedIn contact to Ankit Pandit’s talent profile</text>
-<text x="122" y="328" font-size="12" fill="#bba8ff" font-weight="500">talent</text>
-<text x="651" y="328" font-size="12" fill="#b4bed4" font-weight="500">2026-12-21</text>
-<rect x="28" y="344" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>
-<text x="42" y="363" font-size="14" fill="#76f2c9" font-weight="700">99d7783</text>
-<text x="122" y="363" font-size="14" fill="#eaf1ff" font-weight="600">Add Ankit Pandit to the Esploro Talent directory</text>
-<text x="122" y="381" font-size="12" fill="#bba8ff" font-weight="500">talent</text>
-<text x="651" y="381" font-size="12" fill="#b4bed4" font-weight="500">2026-12-21</text>
+
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          .fan-blades {animation:fan-spin var(--spin) linear infinite}
+          .desk-note {animation:note-wobble 4s ease-in-out infinite}
+          .terminal-caret {animation:cursor-breathe 2s ease-in-out infinite}
+          .commit-feed {animation:commit-scroll 28s steps(var(--commit-lines),end) infinite}
+        }
+        @keyframes fan-spin {to {transform:rotate(360deg)}}
+        @keyframes note-wobble {
+          0%, 100% {transform:translateY(0)}
+          50% {transform:translateY(-6px) rotate(-1deg)}
+        }
+        @keyframes cursor-breathe {50% {opacity:.25}}
+        @keyframes commit-scroll {to {transform:translateY(var(--commit-distance))}}
+        .desk-note {transform-origin:128px 202px}
+      </style>
+      <defs>
+        <clipPath id="commit-screen"><rect x="270" y="96" width="471" height="153"/></clipPath>
+        <path id="desk-fan-blade" d="M0-4L-3-9L-2-15H5L9-10L5-5Z"/>
+        <g id="desk-fan-rotor" fill="#8fe2ec">
+          <use href="#desk-fan-blade"/>
+          <use href="#desk-fan-blade" transform="rotate(90)"/>
+          <use href="#desk-fan-blade" transform="rotate(180)"/>
+          <use href="#desk-fan-blade" transform="rotate(270)"/>
+        </g>
+      </defs>
+      <g aria-hidden="true">
+        <rect x="13" y="13" width="774" height="405" rx="12" fill="#181d36"/>
+        <path d="M13 335H787V418H13Z" fill="#1a2138"/>
+        <path d="M13 386H787M13 405H787M90 386v19m129 0v13m98-32v19m110 0v13m102-32v19m106 0v13m135-32v19" stroke="#30334a" stroke-width="2"/>
+        <rect x="32" y="34" width="221" height="210" fill="#282e50" stroke="#333c61" stroke-width="5"/>
+        <path d="M39 42H246V219H39Z" fill="#151e3a"/>
+        <path d="M39 112l35-16 42 10 38-31 38 1 54-21v45l-42 15-45 7-34 16-48 4-38 23Z" fill="#20364e"/>
+        <path d="M39 151l42-25 39 18 36-39 62 49 28-20v85H39Z" fill="#334773"/>
+        <path d="M39 175l30 5 39-22 48 15 45-18 45 12v52H39Z" fill="#243553"/>
+        <path d="M39 205h207v14H39Z" fill="#1c2945"/>
+        <path d="M145 42v177M39 122h207" stroke="#2b3756" stroke-width="6"/>
+        <path d="M196 58h16v4h4v16h-4v4h-16v-4h-4V62h4Z" fill="#ffd9ab"/>
+        <path d="M60 65h3v3h-3zm34 18h2v2h-2zm35-19h3v3h-3zm36 27h3v3h-3zm64-24h3v3h-3z" fill="#c1ccd8"/>
+        <path d="M46 344h710v15H46Z" fill="#78514a"/>
+        <path d="M46 344h710v4H46Z" fill="#b07c64"/>
+        <path d="M68 359h9v30h-9zm658 0h9v30h-9z" fill="#654243"/>
+        <path d="M82 344v-14h35v14zm95 0v-14h35v14z" fill="#10172a"/>
+        <rect x="62" y="249" width="170" height="90" rx="4" fill="#111a2d" stroke="#515d7d" stroke-width="3"/>
+        <path d="M73 260h148v60H73Z" fill="#17243e" stroke="#344460"/>
+        <path d="M76 323h77v5H76zm112 0h24v5h-24z" fill="#354869"/>
+        <path d="M195 323h17v3h-17z" fill="#a789f7"/>
+        <path d="M68 254h8v2h-8zm149 0h8v2h-8zm-149 77h8v2h-8zm149 0h8v2h-8z" fill="#a1abbb"/>
+        <path d="M246 279h5v50h-5zm5 18h8v6h-8z" fill="#506288"/>
+        <path d="M698 344v-24h23v24zm3-29h17v6h-17z" fill="#bd8d70"/>
+        <path d="M708 317v-21m0 13l-10-8m10 2l9-13" stroke="#70b8a2" stroke-width="3" fill="none"/>
+      </g>
+
+        <g transform="translate(111 290)" aria-hidden="true">
+          <circle r="23" fill="#101a2e" stroke="#5e81af" stroke-width="2"/>
+          <circle r="19" fill="none" stroke="#344e70" stroke-width="2"/>
+          <g class="fan-blades" style="--spin:1.55s"><use href="#desk-fan-rotor"/></g>
+          <circle r="4" fill="#415e83" stroke="#bbd9e9" stroke-width="1"/>
+        </g>
+
+        <g transform="translate(182 290)" aria-hidden="true">
+          <circle r="23" fill="#101a2e" stroke="#5e81af" stroke-width="2"/>
+          <circle r="19" fill="none" stroke="#344e70" stroke-width="2"/>
+          <g class="fan-blades" style="--spin:1.8s"><use href="#desk-fan-rotor"/></g>
+          <circle r="4" fill="#415e83" stroke="#bbd9e9" stroke-width="1"/>
+        </g>
+<g class="desk-note"><path d="M47 182H198V217H99L90 226V217H47Z" fill="#f2dfba" stroke="#c4956f" stroke-width="2"/>
+<text x="57" y="197" font-size="12" fill="#514252" font-weight="700">Not for Chinese</text>
+<text x="57" y="211" font-size="12" fill="#845055" font-weight="700">Honeypot</text>
+</g>
+<path d="M484 303h49v25h30v15H454v-15h30Z" fill="#3c4565"/>
+<rect x="251" y="46" width="508" height="265" rx="8" fill="#343d61" stroke="#5b6d97" stroke-width="2"/>
+<rect x="262" y="57" width="486" height="233" rx="3" fill="#0c1428"/>
+<path d="M262 87H748" stroke="#283955"/>
+<circle cx="276" cy="72" r="3" fill="#f58a91"/><circle cx="287" cy="72" r="3" fill="#ffd9ab"/><circle cx="298" cy="72" r="3" fill="#83edde"/>
+<text x="310" y="76" font-size="11" fill="#a7bdd7" font-weight="500">ankit@workstation / recent commits</text>
+<g clip-path="url(#commit-screen)"><g class="commit-feed" style="--commit-lines:5;--commit-distance:-150px">
+<text x="274" y="111" font-size="11" fill="#83edde" font-weight="700">1ae25ba</text>
+<text x="335" y="111" font-size="11" fill="#eaf1ff" font-weight="600">fix(mcp): deduplicate decision evidence references</text>
+<text x="335" y="123" font-size="10" fill="#c4aeff" font-weight="500">repowise</text>
+<text x="664" y="123" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="141" font-size="11" fill="#83edde" font-weight="700">a694748</text>
+<text x="335" y="141" font-size="11" fill="#eaf1ff" font-weight="600">Add a skill for writing architecture decision records</text>
+<text x="335" y="153" font-size="10" fill="#c4aeff" font-weight="500">agent-toolbelt</text>
+<text x="664" y="153" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="171" font-size="11" fill="#83edde" font-weight="700">666a966</text>
+<text x="335" y="171" font-size="11" fill="#eaf1ff" font-weight="600">Add data validation and import fixes to Ankit Pandit’s prof…</text>
+<text x="335" y="183" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="183" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="201" font-size="11" fill="#83edde" font-weight="700">f4fc311</text>
+<text x="335" y="201" font-size="11" fill="#eaf1ff" font-weight="600">Add LinkedIn contact to Ankit Pandit’s talent profile</text>
+<text x="335" y="213" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="213" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="231" font-size="11" fill="#83edde" font-weight="700">99d7783</text>
+<text x="335" y="231" font-size="11" fill="#eaf1ff" font-weight="600">Add Ankit Pandit to the Esploro Talent directory</text>
+<text x="335" y="243" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="243" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="261" font-size="11" fill="#83edde" font-weight="700">1ae25ba</text>
+<text x="335" y="261" font-size="11" fill="#eaf1ff" font-weight="600">fix(mcp): deduplicate decision evidence references</text>
+<text x="335" y="273" font-size="10" fill="#c4aeff" font-weight="500">repowise</text>
+<text x="664" y="273" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="291" font-size="11" fill="#83edde" font-weight="700">a694748</text>
+<text x="335" y="291" font-size="11" fill="#eaf1ff" font-weight="600">Add a skill for writing architecture decision records</text>
+<text x="335" y="303" font-size="10" fill="#c4aeff" font-weight="500">agent-toolbelt</text>
+<text x="664" y="303" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="321" font-size="11" fill="#83edde" font-weight="700">666a966</text>
+<text x="335" y="321" font-size="11" fill="#eaf1ff" font-weight="600">Add data validation and import fixes to Ankit Pandit’s prof…</text>
+<text x="335" y="333" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="333" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="351" font-size="11" fill="#83edde" font-weight="700">f4fc311</text>
+<text x="335" y="351" font-size="11" fill="#eaf1ff" font-weight="600">Add LinkedIn contact to Ankit Pandit’s talent profile</text>
+<text x="335" y="363" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="363" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+<text x="274" y="381" font-size="11" fill="#83edde" font-weight="700">99d7783</text>
+<text x="335" y="381" font-size="11" fill="#eaf1ff" font-weight="600">Add Ankit Pandit to the Esploro Talent directory</text>
+<text x="335" y="393" font-size="10" fill="#c4aeff" font-weight="500">talent</text>
+<text x="664" y="393" font-size="10" fill="#a7bdd7" font-weight="500">2026-12-21</text>
+</g></g>
+<text x="274" y="272" font-size="14" fill="#83edde" font-weight="700">❯</text>
+<rect class="terminal-caret" x="289" y="263" width="7" height="12" fill="#83edde"/>
 </g>
 <style>
   .snow {display:none;pointer-events:none}
@@ -42,71 +131,71 @@
     .snow {display:inline}
     .snow-layer {animation:snowfall var(--pace) linear var(--phase) infinite}
   }
-  @keyframes snowfall {to {transform:translate(var(--drift),417px)}}
+  @keyframes snowfall {to {transform:translate(var(--drift),432px)}}
 </style>
 <defs>
 <g id="snow-flakes-0">
-<circle cx="627" cy="413" r="1.6" opacity="0.13"/>
-<circle cx="778" cy="201" r="1.2" opacity="0.26"/>
-<circle cx="374" cy="6" r="1.4" opacity="0.12"/>
-<circle cx="413" cy="43" r="1.0" opacity="0.18"/>
-<circle cx="285" cy="44" r="1.2" opacity="0.12"/>
-<circle cx="444" cy="57" r="1.3" opacity="0.12"/>
-<circle cx="608" cy="212" r="1.5" opacity="0.14"/>
-<circle cx="540" cy="224" r="1.1" opacity="0.18"/>
-<circle cx="145" cy="216" r="1.5" opacity="0.19"/>
-<circle cx="634" cy="146" r="1.4" opacity="0.14"/>
-<circle cx="350" cy="148" r="1.1" opacity="0.17"/>
-<circle cx="111" cy="310" r="1.0" opacity="0.25"/>
-<circle cx="771" cy="66" r="1.3" opacity="0.16"/>
-<circle cx="44" cy="258" r="1.2" opacity="0.23"/>
-<circle cx="230" cy="304" r="1.2" opacity="0.26"/>
-<circle cx="720" cy="375" r="1.5" opacity="0.17"/>
-<circle cx="119" cy="14" r="1.5" opacity="0.17"/>
-<circle cx="415" cy="211" r="1.0" opacity="0.15"/>
-<circle cx="136" cy="238" r="1.4" opacity="0.15"/>
-<circle cx="663" cy="140" r="1.0" opacity="0.19"/>
-<circle cx="730" cy="120" r="1.3" opacity="0.24"/>
-<circle cx="637" cy="26" r="1.0" opacity="0.19"/>
-<circle cx="88" cy="315" r="1.1" opacity="0.16"/>
-<circle cx="478" cy="365" r="1.2" opacity="0.27"/>
-<circle cx="398" cy="239" r="1.3" opacity="0.24"/>
-<circle cx="532" cy="56" r="1.3" opacity="0.26"/>
-<circle cx="590" cy="25" r="1.5" opacity="0.21"/>
-<circle cx="62" cy="26" r="1.2" opacity="0.17"/>
-<circle cx="284" cy="109" r="1.1" opacity="0.13"/>
-<circle cx="388" cy="127" r="1.7" opacity="0.23"/>
-<circle cx="286" cy="400" r="1.1" opacity="0.14"/>
-<circle cx="687" cy="196" r="1.2" opacity="0.13"/>
+<circle cx="613" cy="334" r="1.4" opacity="0.13"/>
+<circle cx="411" cy="245" r="1.5" opacity="0.15"/>
+<circle cx="544" cy="328" r="1.1" opacity="0.20"/>
+<circle cx="17" cy="113" r="1.1" opacity="0.24"/>
+<circle cx="749" cy="242" r="1.1" opacity="0.23"/>
+<circle cx="486" cy="85" r="1.0" opacity="0.14"/>
+<circle cx="537" cy="163" r="1.6" opacity="0.23"/>
+<circle cx="403" cy="333" r="1.0" opacity="0.25"/>
+<circle cx="134" cy="406" r="1.2" opacity="0.27"/>
+<circle cx="545" cy="204" r="1.5" opacity="0.14"/>
+<circle cx="399" cy="402" r="1.3" opacity="0.26"/>
+<circle cx="459" cy="303" r="1.1" opacity="0.23"/>
+<circle cx="65" cy="56" r="1.1" opacity="0.21"/>
+<circle cx="42" cy="72" r="1.6" opacity="0.24"/>
+<circle cx="321" cy="99" r="0.9" opacity="0.17"/>
+<circle cx="151" cy="260" r="1.5" opacity="0.26"/>
+<circle cx="334" cy="282" r="1.5" opacity="0.21"/>
+<circle cx="619" cy="235" r="1.6" opacity="0.16"/>
+<circle cx="581" cy="44" r="1.3" opacity="0.17"/>
+<circle cx="294" cy="425" r="1.5" opacity="0.25"/>
+<circle cx="546" cy="46" r="1.1" opacity="0.16"/>
+<circle cx="532" cy="308" r="1.3" opacity="0.24"/>
+<circle cx="238" cy="254" r="1.0" opacity="0.15"/>
+<circle cx="506" cy="185" r="1.2" opacity="0.15"/>
+<circle cx="744" cy="196" r="1.2" opacity="0.12"/>
+<circle cx="297" cy="307" r="1.3" opacity="0.24"/>
+<circle cx="523" cy="383" r="1.2" opacity="0.14"/>
+<circle cx="737" cy="383" r="1.2" opacity="0.26"/>
+<circle cx="636" cy="313" r="1.2" opacity="0.26"/>
+<circle cx="166" cy="273" r="1.0" opacity="0.12"/>
+<circle cx="368" cy="356" r="1.4" opacity="0.22"/>
+<circle cx="568" cy="292" r="1.2" opacity="0.17"/>
 </g>
 <g id="snow-flakes-1">
-<circle cx="186" cy="48" r="1.5" opacity="0.26"/>
-<circle cx="23" cy="405" r="1.8" opacity="0.24"/>
-<circle cx="377" cy="116" r="2.0" opacity="0.27"/>
-<circle cx="228" cy="204" r="1.5" opacity="0.23"/>
-<circle cx="52" cy="34" r="1.6" opacity="0.22"/>
-<circle cx="518" cy="305" r="2.2" opacity="0.13"/>
-<circle cx="399" cy="367" r="1.8" opacity="0.18"/>
-<circle cx="399" cy="228" r="2.4" opacity="0.19"/>
-<circle cx="177" cy="315" r="2.3" opacity="0.27"/>
-<circle cx="350" cy="34" r="1.4" opacity="0.22"/>
-<circle cx="723" cy="364" r="1.6" opacity="0.17"/>
-<circle cx="30" cy="392" r="2.1" opacity="0.24"/>
-<circle cx="282" cy="59" r="2.4" opacity="0.16"/>
-<circle cx="475" cy="109" r="1.5" opacity="0.27"/>
-<circle cx="497" cy="66" r="2.4" opacity="0.16"/>
-<circle cx="286" cy="123" r="2.3" opacity="0.20"/>
-<circle cx="367" cy="343" r="2.5" opacity="0.18"/>
+<circle cx="271" cy="133" r="1.7" opacity="0.20"/>
+<circle cx="330" cy="216" r="2.3" opacity="0.28"/>
+<circle cx="550" cy="219" r="1.6" opacity="0.28"/>
+<circle cx="196" cy="248" r="2.4" opacity="0.12"/>
+<circle cx="60" cy="402" r="1.5" opacity="0.13"/>
+<circle cx="120" cy="397" r="2.4" opacity="0.26"/>
+<circle cx="763" cy="202" r="2.4" opacity="0.17"/>
+<circle cx="165" cy="400" r="2.4" opacity="0.25"/>
+<circle cx="766" cy="13" r="2.5" opacity="0.22"/>
+<circle cx="132" cy="426" r="2.5" opacity="0.18"/>
+<circle cx="434" cy="255" r="1.4" opacity="0.25"/>
+<circle cx="597" cy="136" r="2.1" opacity="0.22"/>
+<circle cx="775" cy="321" r="1.8" opacity="0.20"/>
+<circle cx="233" cy="322" r="2.5" opacity="0.23"/>
+<circle cx="21" cy="336" r="2.4" opacity="0.26"/>
+<circle cx="40" cy="274" r="1.6" opacity="0.18"/>
+<circle cx="32" cy="179" r="2.2" opacity="0.13"/>
 </g>
 </defs>
 <g class="snow" fill="#deefff" aria-hidden="true">
 <g class="snow-layer" style="--pace:27s;--phase:-5s;--drift:10px">
 <use href="#snow-flakes-0"/>
-<use href="#snow-flakes-0" x="-10" y="-417"/>
+<use href="#snow-flakes-0" x="-10" y="-432"/>
 </g>
 <g class="snow-layer" style="--pace:18s;--phase:-9s;--drift:-10px">
 <use href="#snow-flakes-1"/>
-<use href="#snow-flakes-1" x="10" y="-417"/>
+<use href="#snow-flakes-1" x="10" y="-432"/>
 </g>
 </g>
 </svg>
