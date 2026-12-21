@@ -38,11 +38,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- commits:start -->
 
+- [fix(mcp): deduplicate decision evidence references](https://github.com/AnkitPandit120/repowise/commit/1ae25ba8fbd8d3e30894ed27225e0fcbe7dfd4f8) · `AnkitPandit120/repowise` · 2026-12-21
 - [Add a skill for writing architecture decision records](https://github.com/AnkitPandit120/agent-toolbelt/commit/a6947486326202bbec6d399b14c853934c205f5f) · `AnkitPandit120/agent-toolbelt` · 2026-12-21
 - [Add data validation and import fixes to Ankit Pandit’s profile](https://github.com/AnkitPandit120/talent/commit/666a966bd9b9ed8f2cc838b81bc2f03f2f9752df) · `AnkitPandit120/talent` · 2026-12-21
 - [Add LinkedIn contact to Ankit Pandit’s talent profile](https://github.com/AnkitPandit120/talent/commit/f4fc3111a13c51c99ead42ae5f94c1cd7aee5908) · `AnkitPandit120/talent` · 2026-12-21
 - [Add Ankit Pandit to the Esploro Talent directory](https://github.com/AnkitPandit120/talent/commit/99d7783eecedf695ad68bd9cb38446fb6848a412) · `AnkitPandit120/talent` · 2026-12-21
-- [Include zero in healthcare comorbidity categories](https://github.com/AnkitPandit120/autoxgb/commit/4b239b18ee73de105561c6e26af6d28fd2648854) · `AnkitPandit120/autoxgb` · 2026-12-21
 
 <!-- commits:end -->
 
@@ -50,11 +50,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- activity:start -->
 
+- Opened pull request [repowise-dev/repowise#7778](https://github.com/repowise-dev/repowise/pull/7778) · 2026-12-21
 - Commented on [repowise-dev/repowise#7774](https://github.com/repowise-dev/repowise/issues/7774) · 2026-12-21
 - Opened pull request [metraflaxtech-png/agent-toolbelt#140](https://github.com/metraflaxtech-png/agent-toolbelt/pull/140) · 2026-12-21
 - Commented on [metraflaxtech-png/agent-toolbelt#13](https://github.com/metraflaxtech-png/agent-toolbelt/issues/13) · 2026-12-21
 - Opened pull request [esploro-group/talent#99](https://github.com/esploro-group/talent/pull/99) · 2026-12-21
-- Opened pull request [esploro-group/talent#98](https://github.com/esploro-group/talent/pull/98) · 2026-12-21
 
 <!-- activity:end -->
 
