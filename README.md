@@ -84,11 +84,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- commits:start -->
 
+- [Recover truncated UTF-8 text after a BOM](https://github.com/AnkitPandit120/t10-novel-reader/commit/0172a032e2adb5f2f85bd38c12596bdc6ffa6169) · `AnkitPandit120/t10-novel-reader` · 2026-12-21
+- [Preserve double quotes in generated Cursor descriptions](https://github.com/AnkitPandit120/agent-toolbelt/commit/1109a5d50117ff665a26dff7b7713c1236b4b4ec) · `AnkitPandit120/agent-toolbelt` · 2026-12-21
 - [Support monthly period indexes in holiday features](https://github.com/AnkitPandit120/autoxgb/commit/4753190b4eb1661ef69568d79b3be5d21993a632) · `AnkitPandit120/autoxgb` · 2026-12-21
 - [fix(mcp): deduplicate decision evidence references](https://github.com/AnkitPandit120/repowise/commit/1ae25ba8fbd8d3e30894ed27225e0fcbe7dfd4f8) · `AnkitPandit120/repowise` · 2026-12-21
 - [Add a skill for writing architecture decision records](https://github.com/AnkitPandit120/agent-toolbelt/commit/a6947486326202bbec6d399b14c853934c205f5f) · `AnkitPandit120/agent-toolbelt` · 2026-12-21
-- [Add data validation and import fixes to Ankit Pandit’s profile](https://github.com/AnkitPandit120/talent/commit/666a966bd9b9ed8f2cc838b81bc2f03f2f9752df) · `AnkitPandit120/talent` · 2026-12-21
-- [Add LinkedIn contact to Ankit Pandit’s talent profile](https://github.com/AnkitPandit120/talent/commit/f4fc3111a13c51c99ead42ae5f94c1cd7aee5908) · `AnkitPandit120/talent` · 2026-12-21
 
 <!-- commits:end -->
 
@@ -98,10 +98,10 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- activity:start -->
 
+- Opened pull request [123wzx515/t10-novel-reader#14](https://github.com/123wzx515/t10-novel-reader/pull/14) · 2026-12-21
+- Opened pull request [metraflaxtech-png/agent-toolbelt#144](https://github.com/metraflaxtech-png/agent-toolbelt/pull/144) · 2026-12-21
+- Commented on [123wzx515/t10-novel-reader#13](https://github.com/123wzx515/t10-novel-reader/issues/13) · 2026-12-21
 - Opened pull request [esploro-group/autoxgb#358](https://github.com/esploro-group/autoxgb/pull/358) · 2026-12-21
 - Commented on [esploro-group/autoxgb#354](https://github.com/esploro-group/autoxgb/issues/354) · 2026-12-21
-- Opened issue [metraflaxtech-png/agent-toolbelt#141](https://github.com/metraflaxtech-png/agent-toolbelt/issues/141) · 2026-12-21
-- Opened issue [esploro-group/autoxgb#354](https://github.com/esploro-group/autoxgb/issues/354) · 2026-12-21
-- Opened issue [123wzx515/t10-novel-reader#13](https://github.com/123wzx515/t10-novel-reader/issues/13) · 2026-12-21
 
 <!-- activity:end -->
