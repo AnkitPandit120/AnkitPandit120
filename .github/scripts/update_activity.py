@@ -115,7 +115,9 @@ def main():
     try:
         events = fetch_events(profile_repo, token)
         updated = replace_section(updated, "activity", render_activity(events, profile_repo))
-        updated = replace_section(updated, "commits", visuals.recent_commits(events, profile_repo, token))
+        commits = visuals.recent_commits(events, profile_repo, token)
+        visuals.write_visual("assets/recent-commits.svg", visuals.commit_card(commits))
+        updated = replace_section(updated, "commits", visuals.render_commit_links(commits))
     except unavailable as error:
         print(f"::warning::Could not refresh all GitHub activity ({type(error).__name__})")
 
@@ -129,7 +131,7 @@ def main():
 
     try:
         leetcode = visuals.leetcode()
-        updated = replace_section(updated, "leetcode", visuals.recent_solves(leetcode))
+        updated = replace_section(updated, "leetcode", visuals.render_solve_links(visuals.recent_solves(leetcode)))
         visuals.write_visual("assets/leetcode-progress.svg", visuals.leetcode_card(leetcode))
     except unavailable as error:
         print(f"::warning::Could not refresh LeetCode progress ({type(error).__name__})")

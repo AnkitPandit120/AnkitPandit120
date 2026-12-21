@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404" role="img" aria-labelledby="title desc">
 <title id="title">GitHub analytics</title>
-<desc id="desc">646 contributions; 4 days current streak; 31 days longest streak; 412 public commits in period; 0 public repo stars; 28 public pull requests; 5 public issues opened; 46 public source repos. Dec 21, 2025 – Dec 21, 2026. Languages by repository: JavaScript 17, TypeScript 11, HTML 3, Python 3, CSS 2</desc>
+<desc id="desc">645 contributions; 4 days current streak; 31 days longest streak; 411 public commits in period; 0 public repo stars; 28 public pull requests; 5 public issues opened; 46 public source repos. Dec 21, 2025 – Dec 21, 2026. Languages by repository: JavaScript 17, TypeScript 11, HTML 3, Python 3, CSS 2</desc>
 <rect x=".5" y=".5" width="799" height="403" rx="17" fill="#101827" stroke="#334258"/>
 <g font-family="system-ui, sans-serif">
 <text x="28" y="38" font-size="23" fill="#eaf1ff" font-weight="700">Contribution overview</text>
 <text x="28" y="64" font-size="14" fill="#adbcd3" font-weight="500">Dec 21, 2025 – Dec 21, 2026</text>
 <rect x="28" y="84" width="177" height="71" rx="10" fill="#151f33" stroke="#334258"/>
-<text x="40" y="117" font-size="26" fill="#6cebd0" font-weight="700">646</text>
+<text x="40" y="117" font-size="26" fill="#6cebd0" font-weight="700">645</text>
 <text x="40" y="138" font-size="12" fill="#c4d0e3" font-weight="500">Contributions</text>
 <rect x="217" y="84" width="177" height="71" rx="10" fill="#151f33" stroke="#334258"/>
 <text x="229" y="117" font-size="26" fill="#6cebd0" font-weight="700">4 days</text>
@@ -15,7 +15,7 @@
 <text x="418" y="117" font-size="26" fill="#6cebd0" font-weight="700">31 days</text>
 <text x="418" y="138" font-size="12" fill="#c4d0e3" font-weight="500">Longest streak</text>
 <rect x="595" y="84" width="177" height="71" rx="10" fill="#151f33" stroke="#334258"/>
-<text x="607" y="117" font-size="26" fill="#6cebd0" font-weight="700">412</text>
+<text x="607" y="117" font-size="26" fill="#6cebd0" font-weight="700">411</text>
 <text x="607" y="138" font-size="12" fill="#c4d0e3" font-weight="500">Public commits in period</text>
 <rect x="28" y="167" width="177" height="71" rx="10" fill="#151f33" stroke="#334258"/>
 <text x="40" y="200" font-size="26" fill="#89b9ff" font-weight="700">0</text>
@@ -45,5 +45,78 @@
 <rect x="280" y="338" width="240" height="42" rx="9" fill="#151f33" stroke="#334258"/>
 <text x="292" y="364" font-size="14" fill="#d5e0f2" font-weight="500">CSS</text>
 <text x="481" y="364" font-size="15" fill="#bba8ff" font-weight="700">2</text>
+</g>
+<style>
+  .snow {display:none;pointer-events:none}
+  @media (prefers-reduced-motion: no-preference) {
+    .snow {display:inline}
+    .snow-layer {animation:snowfall var(--pace) linear var(--phase) infinite}
+  }
+  @keyframes snowfall {to {transform:translate(var(--drift),404px)}}
+</style>
+<defs>
+<g id="snow-flakes-0">
+<circle cx="105" cy="210" r="1.6" opacity="0.20"/>
+<circle cx="714" cy="308" r="1.0" opacity="0.14"/>
+<circle cx="118" cy="13" r="1.6" opacity="0.23"/>
+<circle cx="507" cy="49" r="1.3" opacity="0.15"/>
+<circle cx="615" cy="386" r="1.4" opacity="0.15"/>
+<circle cx="534" cy="377" r="1.0" opacity="0.19"/>
+<circle cx="289" cy="287" r="1.0" opacity="0.17"/>
+<circle cx="575" cy="305" r="1.1" opacity="0.13"/>
+<circle cx="112" cy="220" r="1.7" opacity="0.24"/>
+<circle cx="632" cy="86" r="1.4" opacity="0.26"/>
+<circle cx="128" cy="262" r="1.5" opacity="0.25"/>
+<circle cx="319" cy="18" r="1.5" opacity="0.17"/>
+<circle cx="694" cy="131" r="1.5" opacity="0.19"/>
+<circle cx="232" cy="240" r="1.1" opacity="0.16"/>
+<circle cx="534" cy="160" r="1.1" opacity="0.13"/>
+<circle cx="378" cy="40" r="1.3" opacity="0.12"/>
+<circle cx="461" cy="61" r="1.0" opacity="0.18"/>
+<circle cx="616" cy="24" r="1.7" opacity="0.23"/>
+<circle cx="580" cy="154" r="1.4" opacity="0.17"/>
+<circle cx="221" cy="242" r="0.9" opacity="0.23"/>
+<circle cx="600" cy="46" r="1.4" opacity="0.13"/>
+<circle cx="284" cy="222" r="1.0" opacity="0.14"/>
+<circle cx="144" cy="119" r="1.1" opacity="0.24"/>
+<circle cx="219" cy="131" r="1.7" opacity="0.23"/>
+<circle cx="440" cy="37" r="1.0" opacity="0.14"/>
+<circle cx="433" cy="73" r="1.5" opacity="0.25"/>
+<circle cx="615" cy="223" r="1.5" opacity="0.19"/>
+<circle cx="137" cy="386" r="1.4" opacity="0.23"/>
+<circle cx="703" cy="243" r="1.3" opacity="0.26"/>
+<circle cx="414" cy="109" r="1.3" opacity="0.20"/>
+<circle cx="303" cy="189" r="1.0" opacity="0.18"/>
+<circle cx="529" cy="58" r="1.0" opacity="0.25"/>
+</g>
+<g id="snow-flakes-1">
+<circle cx="387" cy="265" r="1.4" opacity="0.21"/>
+<circle cx="60" cy="361" r="1.9" opacity="0.15"/>
+<circle cx="741" cy="297" r="2.4" opacity="0.21"/>
+<circle cx="95" cy="273" r="2.0" opacity="0.26"/>
+<circle cx="22" cy="130" r="1.5" opacity="0.16"/>
+<circle cx="53" cy="66" r="2.1" opacity="0.19"/>
+<circle cx="521" cy="128" r="1.4" opacity="0.23"/>
+<circle cx="525" cy="376" r="1.4" opacity="0.23"/>
+<circle cx="247" cy="239" r="2.3" opacity="0.18"/>
+<circle cx="33" cy="137" r="1.5" opacity="0.27"/>
+<circle cx="511" cy="372" r="2.3" opacity="0.27"/>
+<circle cx="284" cy="46" r="2.1" opacity="0.21"/>
+<circle cx="604" cy="379" r="1.8" opacity="0.19"/>
+<circle cx="708" cy="369" r="1.9" opacity="0.18"/>
+<circle cx="54" cy="212" r="1.5" opacity="0.24"/>
+<circle cx="200" cy="321" r="1.8" opacity="0.19"/>
+<circle cx="340" cy="84" r="2.2" opacity="0.19"/>
+</g>
+</defs>
+<g class="snow" fill="#deefff" aria-hidden="true">
+<g class="snow-layer" style="--pace:27s;--phase:-5s;--drift:10px">
+<use href="#snow-flakes-0"/>
+<use href="#snow-flakes-0" x="-10" y="-404"/>
+</g>
+<g class="snow-layer" style="--pace:18s;--phase:-9s;--drift:-10px">
+<use href="#snow-flakes-1"/>
+<use href="#snow-flakes-1" x="10" y="-404"/>
+</g>
 </g>
 </svg>

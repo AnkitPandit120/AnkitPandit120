@@ -1,10 +1,12 @@
 """Refresh the original profile graphics and links from public activity."""
 
 from collections import Counter
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 import json
 from pathlib import Path
+from random import Random
 import re
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -80,6 +82,42 @@ def svg_text(x, y, value, size=16, color="#eaf1ff", weight=500):
     )
 
 
+def card_snow(height):
+    """Draw two independently moving snow layers within the image."""
+    rng = Random(height)
+    parts = [
+        '<style>',
+        '  .snow {display:none;pointer-events:none}',
+        '  @media (prefers-reduced-motion: no-preference) {',
+        '    .snow {display:inline}',
+        '    .snow-layer {animation:snowfall var(--pace) linear var(--phase) infinite}',
+        '  }',
+        f'  @keyframes snowfall {{to {{transform:translate(var(--drift),{height}px)}}}}',
+        '</style>',
+        '<defs>',
+    ]
+    layers = ((32, 1.7, 27, -5, 10), (17, 2.5, 18, -9, -10))
+    for index, (count, radius, _, _, _) in enumerate(layers):
+        parts.append(f'<g id="snow-flakes-{index}">')
+        for _ in range(count):
+            x = rng.randint(16, 784)
+            y = rng.randint(3, height - 3)
+            r = rng.uniform(radius * .55, radius)
+            opacity = rng.uniform(.12, .28)
+            parts.append(f'<circle cx="{x}" cy="{y}" r="{r:.1f}" opacity="{opacity:.2f}"/>')
+        parts.append('</g>')
+    parts.extend(['</defs>', '<g class="snow" fill="#deefff" aria-hidden="true">'])
+    for index, (_, _, pace, phase, drift) in enumerate(layers):
+        parts.extend([
+            f'<g class="snow-layer" style="--pace:{pace}s;--phase:{phase}s;--drift:{drift}px">',
+            f'<use href="#snow-flakes-{index}"/>',
+            f'<use href="#snow-flakes-{index}" x="{-drift}" y="{-height}"/>',
+            '</g>',
+        ])
+    parts.append('</g>')
+    return parts
+
+
 def card(height, title, description, body, font="system-ui, sans-serif"):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 {height}" width="800" height="{height}" role="img" aria-labelledby="title desc">',
@@ -89,6 +127,7 @@ def card(height, title, description, body, font="system-ui, sans-serif"):
         f'<g font-family="{font}">',
         *body,
         '</g>',
+        *card_snow(height),
         '</svg>',
         '',
     ])
@@ -274,11 +313,42 @@ def leetcode_card(data):
         + ", ".join(f"{stats[level]['count']} {level.lower()}" for level in levels)
         + f". Max streak {duration(longest)}. Latest streak {duration(latest)}. {dates}."
     )
-    return card(364, "LeetCode practice log", description, body, "ui-monospace, monospace")
+    solves = recent_solves(data)
+    body.extend([
+        '<path d="M28 365H772" stroke="#334258"/>',
+        svg_text(28, 397, "Recent accepted solutions", 18, weight=700),
+    ])
+    if not solves:
+        body.append(svg_text(28, 429, "No recent accepted submissions", 14, muted))
+    for index, (title, _, solved) in enumerate(solves):
+        y = 414 + index * 35
+        body.extend([
+            f'<rect x="28" y="{y}" width="744" height="29" rx="6" fill="#151f33"/>',
+            svg_text(39, y + 19, "AC", 13, mint, 700),
+            svg_text(78, y + 19, shorten(title, 59), 14),
+            svg_text(646, y + 19, f"{solved:%b %d, %Y}", 13, muted),
+        ])
+    return card(429 + 35 * max(1, len(solves)), "LeetCode practice log", description, body, "ui-monospace, monospace")
 
 
 def markdown_text(text):
     return "".join(f"&#{ord(char)};" if char in "\\`*_[]<>!|~&" else char for char in text)
+
+
+def shorten(label, limit):
+    return label if len(label) <= limit else f"{label[:limit - 1].rstrip()}…"
+
+
+@dataclass(frozen=True)
+class Commit:
+    sha: str
+    repo: str
+    subject: str
+    date: str
+
+    @property
+    def url(self):
+        return f"https://github.com/{self.repo}/commit/{self.sha}"
 
 
 def recent_commits(events, profile_repo, token):
@@ -316,24 +386,64 @@ def recent_commits(events, profile_repo, token):
         author = commit.get("author") or {}
         if author.get("login", "").lower() != user.lower():
             continue
-        message = (commit["commit"]["message"].splitlines() or ["View commit"])[0].strip()
-        if len(message) > 96:
-            message = f"{message[:95].rstrip()}…"
-        url = f"https://github.com/{repo}/commit/{sha}"
+        message = (commit["commit"]["message"].splitlines() or [""])[0].strip()
         committed = commit["commit"]["author"]["date"][:10]
-        commits.append(f"- [{markdown_text(message or 'View commit')}]({url}) · `{repo}` · {committed}")
+        commits.append(Commit(sha, repo, shorten(message or "View commit", 96), committed))
         if len(commits) == 5:
             break
-    return "\n".join(commits) or "No recent authored commits in the public activity feed."
+    return commits
+
+
+def render_commit_links(commits):
+    lines = [
+        f"- [{markdown_text(commit.subject)}]({commit.url}) · `{commit.repo}` · {commit.date}"
+        for commit in commits
+    ]
+    return "\n".join(lines) or "No recent authored commits in the public activity feed."
+
+
+def commit_card(commits):
+    muted, mint, violet = "#b4bed4", "#76f2c9", "#bba8ff"
+    body = [
+        '<rect x="28" y="25" width="744" height="91" rx="10" fill="#101e3b"/>',
+        '<path d="M390 116l74-59 49 38 57-48 51 42 73-34 78 61Z" fill="#293d6b"/>',
+        '<path d="M467 116l68-40 59 32 63-36 74 44Z" fill="#354875"/>',
+        '<circle cx="708" cy="52" r="16" fill="#ffdfad"/>',
+        '<path d="M47 60l8 8-8 8m13 0h12" fill="none" stroke="#76f2c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        svg_text(90, 75, "Recent commits", 25, weight=700),
+        svg_text(91, 97, "Public GitHub activity", 14, muted),
+    ]
+    if not commits:
+        body.append(svg_text(28, 153, "No recent public commits to show", 15, muted))
+    for index, commit in enumerate(commits):
+        y = 132 + index * 53
+        body.extend([
+            f'<rect x="28" y="{y}" width="744" height="46" rx="7" fill="#151f33" stroke="#334258"/>',
+            svg_text(42, y + 19, commit.sha[:7], 14, mint, 700),
+            svg_text(122, y + 19, shorten(commit.subject, 72), 14, weight=600),
+            svg_text(122, y + 37, shorten(commit.repo.split("/", 1)[1], 48), 12, violet),
+            svg_text(651, y + 37, commit.date, 12, muted),
+        ])
+    description = ". ".join(commit.subject for commit in commits) or "No recent public commits"
+    return card(152 + 53 * max(1, len(commits)), "Recent commits", description, body, "ui-monospace, monospace")
 
 
 def recent_solves(data):
-    rows = []
-    for problem in data["recentAcSubmissionList"]:
-        slug = quote(problem["titleSlug"], safe="")
-        title = markdown_text(problem["title"])
-        solved = datetime.fromtimestamp(int(problem["timestamp"]), timezone.utc).date()
-        rows.append(f"- [{title}](https://leetcode.com/problems/{slug}/) · {solved:%b %d, %Y}")
+    return [
+        (
+            problem["title"],
+            f"https://leetcode.com/problems/{quote(problem['titleSlug'], safe='')}/",
+            datetime.fromtimestamp(int(problem["timestamp"]), timezone.utc).date(),
+        )
+        for problem in data["recentAcSubmissionList"]
+    ]
+
+
+def render_solve_links(solves):
+    rows = [
+        f"- [{markdown_text(title)}]({url}) · {solved:%b %d, %Y}"
+        for title, url, solved in solves
+    ]
     return "\n".join(rows) or "No recent accepted submissions to show."
 
 

@@ -44,6 +44,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 ## Recent commits
 
+![Terminal view of recent public GitHub commits](assets/recent-commits.svg)
+
+<details>
+<summary>Open individual commits</summary>
+
 <!-- commits:start -->
 
 - [fix(mcp): deduplicate decision evidence references](https://github.com/AnkitPandit120/repowise/commit/1ae25ba8fbd8d3e30894ed27225e0fcbe7dfd4f8) · `AnkitPandit120/repowise` · 2026-12-21
@@ -53,6 +58,8 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - [Add Ankit Pandit to the Esploro Talent directory](https://github.com/AnkitPandit120/talent/commit/99d7783eecedf695ad68bd9cb38446fb6848a412) · `AnkitPandit120/talent` · 2026-12-21
 
 <!-- commits:end -->
+
+</details>
 
 ## Latest GitHub activity
 
@@ -70,7 +77,8 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 [![LeetCode practice log with difficulty bars, max streak, and latest streak](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
 
-**Recent accepted solutions**
+<details>
+<summary>Open recent LeetCode problems</summary>
 
 <!-- leetcode:start -->
 
@@ -81,3 +89,5 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) · Aug 13, 2026
 
 <!-- leetcode:end -->
+
+</details>
