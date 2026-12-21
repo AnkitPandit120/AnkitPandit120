@@ -335,10 +335,6 @@ def leetcode_card(data):
     return card(429 + 35 * max(1, len(solves)), "LeetCode practice log", description, body, "ui-monospace, monospace")
 
 
-def markdown_text(text):
-    return "".join(f"&#{ord(char)};" if char in "\\`*_[]<>!|~&" else char for char in text)
-
-
 def shorten(label, limit):
     return label if len(label) <= limit else f"{label[:limit - 1].rstrip()}…"
 
@@ -349,10 +345,6 @@ class Commit:
     repo: str
     subject: str
     date: str
-
-    @property
-    def url(self):
-        return f"https://github.com/{self.repo}/commit/{self.sha}"
 
 
 def recent_commits(events, profile_repo, token):
@@ -398,14 +390,6 @@ def recent_commits(events, profile_repo, token):
         if len(commits) == 12:
             break
     return commits
-
-
-def render_commit_links(commits):
-    lines = [
-        f"- [{markdown_text(commit.subject)}]({commit.url}) · `{commit.repo}` · {commit.date}"
-        for commit in commits[:5]
-    ]
-    return "\n".join(lines) or "No recent authored commits in the public activity feed."
 
 
 def commit_card(commits, user):
