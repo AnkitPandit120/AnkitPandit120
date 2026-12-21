@@ -68,7 +68,7 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 ## LeetCode
 
-[![LeetCode problems solved by difficulty](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
+[![LeetCode practice log with difficulty bars, max streak, and latest streak](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
 
 **Recent accepted solutions**
 

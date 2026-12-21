@@ -16,7 +16,8 @@ LEETCODE_USER = "techsfc"
 LEETCODE_QUERY = """
 query($user: String!) {
   matchedUser(username: $user) {
-    submitStatsGlobal { acSubmissionNum { difficulty count } }
+    submitStatsGlobal { acSubmissionNum { difficulty count submissions } }
+    userCalendar { activeYears }
   }
   recentAcSubmissionList(username: $user, limit: 5) { title titleSlug timestamp }
 }
@@ -79,13 +80,13 @@ def svg_text(x, y, value, size=16, color="#eaf1ff", weight=500):
     )
 
 
-def card(height, title, description, body):
+def card(height, title, description, body, font="system-ui, sans-serif"):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 {height}" width="800" height="{height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
         f'<rect x=".5" y=".5" width="799" height="{height - 1}" rx="17" fill="#101827" stroke="#334258"/>',
-        '<g font-family="system-ui, sans-serif">',
+        f'<g font-family="{font}">',
         *body,
         '</g>',
         '</svg>',
@@ -171,40 +172,116 @@ def github_card(repos, days, totals):
     return card(452, "GitHub analytics", description, body)
 
 
-def leetcode():
+def leetcode_query(query):
     request = Request(
         "https://leetcode.com/graphql/",
-        data=json.dumps({"query": LEETCODE_QUERY, "variables": {"user": LEETCODE_USER}}).encode(),
+        data=json.dumps({"query": query, "variables": {"user": LEETCODE_USER}}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
     )
     with urlopen(request, timeout=10) as response:
         result = json.load(response)
-    data = result["data"]
-    if result.get("errors") or not data["matchedUser"]:
+    data = result.get("data") or {}
+    if result.get("errors") or not data.get("matchedUser"):
         raise ValueError("LeetCode did not return the requested profile")
     return data
 
 
+def leetcode():
+    data = leetcode_query(LEETCODE_QUERY)
+    years = data["matchedUser"]["userCalendar"]["activeYears"]
+    data["activeDays"] = set()
+    if years:
+        fields = " ".join(
+            f"y{int(year)}: userCalendar(year: {int(year)}) {{ submissionCalendar }}"
+            for year in years
+        )
+        history = leetcode_query(f"query($user: String!) {{ matchedUser(username: $user) {{ {fields} }} }}")
+        data["activeDays"] = {
+            datetime.fromtimestamp(int(timestamp), timezone.utc).date()
+            for calendar in history["matchedUser"].values()
+            for timestamp, count in json.loads(calendar["submissionCalendar"]).items()
+            if count > 0
+        }
+    return data
+
+
+def submission_streaks(days):
+    if not days:
+        return 0, 0
+    longest = latest = 0
+    previous = min(days) - timedelta(days=1)
+    for day in sorted(days):
+        latest = latest + 1 if day - previous == timedelta(days=1) else 1
+        longest = max(longest, latest)
+        previous = day
+    return longest, latest
+
+
 def leetcode_card(data):
-    counts = {
-        entry["difficulty"]: entry["count"]
+    stats = {
+        entry["difficulty"]: entry
         for entry in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
     }
+    total = stats["All"]["count"]
+    accepted = stats["All"]["submissions"]
+    longest, latest = submission_streaks(data["activeDays"])
+    days = data["activeDays"]
+    dates = "No recorded activity"
+    if days:
+        end = max(days)
+        start = end - timedelta(days=latest - 1)
+        dates = end.strftime("%b %d, %Y")
+        if start != end:
+            dates = f"{start:%b %d, %Y} – {dates}" if start.year != end.year else f"{start:%b %d} – {dates}"
+
+    muted, mint, violet = "#b4bed4", "#76f2c9", "#bba8ff"
     body = [
-        svg_text(28, 38, "Problems solved", 23, weight=700),
-        svg_text(28, 92, f"{counts['All']:,}", 46, "#ffc478", 700),
+        '<path d="M28 64H772M28 223H772" stroke="#334258"/>',
+        '<path d="M34 29l7 7-7 7m11 0h12" fill="none" stroke="#76f2c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        svg_text(72, 43, "LeetCode practice log", 22, weight=700),
+        svg_text(658, 42, "@techsfc", 15, muted),
+        svg_text(29, 109, "PROBLEMS SOLVED", 16, muted),
+        svg_text(27, 163, f"{total:,}", 53, mint, 700),
+        svg_text(29, 194, f"{accepted:,} accepted submissions", 15, muted),
     ]
-    x = 220
-    for index, (difficulty, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#6cebd0", "#ffc478", "#ff8da6"))):
-        count = counts[difficulty]
-        width = 552 * count / max(counts["All"], 1)
+
+    levels = ("Easy", "Medium", "Hard")
+    max_count = max(1, *(stats[level]["count"] for level in levels))
+    for index, (level, color) in enumerate(zip(levels, (mint, "#ffd383", "#ff8ea4"))):
+        count = stats[level]["count"]
+        y = 105 + index * 38
         body.extend([
-            svg_text(220 + 184 * index, 77, f"{difficulty}  ·  {count:,}", 17, color, 700),
-            f'<rect x="{x:.2f}" y="99" width="{width:.2f}" height="10" fill="{color}"/>',
+            svg_text(330, y + 12, level, 16, muted),
+            svg_text(722, y + 12, f"{count:,}", 16, color, 700),
         ])
-        x += width
-    description = ", ".join(f"{count} {difficulty.lower()}" for difficulty, count in counts.items())
-    return card(137, f"LeetCode progress for {LEETCODE_USER}", description, body)
+        segments = 20
+        filled = segments * count / max_count
+        for segment in range(segments):
+            x = 414 + segment * 14
+            body.append(f'<rect x="{x}" y="{y}" width="10" height="11" rx="1" fill="#29364b"/>')
+            width = 10 * min(1, max(0, filled - segment))
+            if width:
+                body.append(f'<rect x="{x}" y="{y}" width="{width:.2f}" height="11" rx="1" fill="{color}"/>')
+
+    def duration(length):
+        return f"{length} day" if length == 1 else f"{length} days"
+
+    for x, label, length, detail, color in (
+        (28, "MAX STREAK", longest, "Consecutive submission days", violet),
+        (409, "LATEST STREAK", latest, dates, mint),
+    ):
+        body.extend([
+            f'<rect x="{x}" y="240" width="363" height="102" rx="12" fill="#151f33" stroke="#334258"/>',
+            svg_text(x + 16, 263, label, 14, muted, 700),
+            svg_text(x + 16, 299, duration(length), 31, color, 700),
+            svg_text(x + 16, 324, detail, 14, muted),
+        ])
+    description = (
+        f"{total:,} problems solved, {accepted:,} accepted submissions. "
+        + ", ".join(f"{stats[level]['count']} {level.lower()}" for level in levels)
+        + f". Max streak {duration(longest)}. Latest streak {duration(latest)}. {dates}."
+    )
+    return card(364, "LeetCode practice log", description, body, "ui-monospace, monospace")
 
 
 def markdown_text(text):
