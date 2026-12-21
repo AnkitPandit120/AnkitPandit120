@@ -32,7 +32,15 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 ## GitHub analytics
 
-[![Contribution heatmap, streaks, commits, pull requests, issues, repository stars, and primary languages](assets/github-overview.svg)](https://github.com/AnkitPandit120?tab=overview)
+[![GitHub contributions, streaks, commits, pull requests, issues, repository stars, and primary languages](assets/github-overview.svg)](https://github.com/AnkitPandit120?tab=overview)
+
+### Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
+  <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
+</picture>
 
 ## Recent commits
 
@@ -57,14 +65,6 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - Opened pull request [esploro-group/talent#99](https://github.com/esploro-group/talent/pull/99) · 2026-12-21
 
 <!-- activity:end -->
-
-## Contribution snake
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
-  <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
-</picture>
 
 ## LeetCode
 

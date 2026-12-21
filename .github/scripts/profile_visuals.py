@@ -120,7 +120,12 @@ def github_card(repos, days, totals):
     if other:
         top.append(("Other", other))
 
-    body = [svg_text(28, 39, "Contribution overview", 23, weight=700)]
+    first, last = next(iter(days)), next(reversed(days))
+    window = f"{first:%b %d, %Y} – {last:%b %d, %Y}"
+    body = [
+        svg_text(28, 38, "Contribution overview", 23, weight=700),
+        svg_text(28, 64, window, 14, "#adbcd3"),
+    ]
     commits, pulls, issues = totals
     stats = [
         (f"{contributions:,}", "Contributions"),
@@ -134,42 +139,30 @@ def github_card(repos, days, totals):
     ]
     for index, (value, label) in enumerate(stats):
         row, column = divmod(index, 4)
-        x = 28 + column * 191
-        y = 82 + row * 64
+        x = 28 + column * 189
+        y = 84 + row * 83
         body.extend([
-            svg_text(x, y, value, 27, "#6cebd0" if row == 0 else "#89b9ff", 700),
-            svg_text(x, y + 22, label, 14, "#adbcd3"),
+            f'<rect x="{x}" y="{y}" width="177" height="71" rx="10" fill="#151f33" stroke="#334258"/>',
+            svg_text(x + 12, y + 33, value, 26, "#6cebd0" if row == 0 else "#89b9ff", 700),
+            svg_text(x + 12, y + 54, label, 12, "#c4d0e3"),
         ])
 
-    first = next(iter(days))
-    sunday = first - timedelta(days=(first.weekday() + 1) % 7)
-    heat = ["#253349", "#155b60", "#197f7d", "#35b6a1", "#6cebd0"]
-    for day, (level, _) in days.items():
-        weeks, weekday = divmod((day - sunday).days, 7)
-        body.append(f'<rect x="{28 + weeks * 14}" y="{190 + weekday * 14}" width="11" height="11" rx="2" fill="{heat[level]}"/>')
-    last = next(reversed(days))
-    window = f"{first:%b %d, %Y} – {last:%b %d, %Y}"
-    body.append(svg_text(28, 309, window, 13, "#adbcd3"))
-    body.extend([
-        '<path d="M28 331H772" stroke="#334258"/>',
-        svg_text(28, 359, "Primary languages by public repository", 16, weight=700),
-    ])
-    palette = ["#6cebd0", "#89b9ff", "#c4a6ff", "#ffbf75", "#ff8da6", "#62728c"]
-    x = 28
-    for index, ((_, count), color) in enumerate(zip(top, palette)):
-        width = 744 * count / sum(languages.values())
-        body.append(f'<rect x="{x:.2f}" y="373" width="{width:.2f}" height="10" fill="{color}"/>')
-        x += width
-        name, _ = top[index]
-        label_x = 28 + (index % 3) * 250
-        y = 405 + (index // 3) * 24
-        body.extend([
-            f'<circle cx="{label_x + 4}" cy="{y - 4}" r="4" fill="{color}"/>',
-            svg_text(label_x + 15, y, f"{name}  ·  {count}", 14, "#d5e0f2"),
-        ])
-    description = "; ".join(f"{value} {label.lower()}" for value, label in stats)
-    description += ". " + window + ". Languages by repository: " + ", ".join(f"{name} {count}" for name, count in top)
-    return card(452, "GitHub analytics", description, body)
+    height = 264
+    description = "; ".join(f"{value} {label.lower()}" for value, label in stats) + f". {window}."
+    if top:
+        body.append(svg_text(28, 271, "Primary languages by public repository", 16, weight=700))
+        for index, (name, count) in enumerate(top):
+            row, column = divmod(index, 3)
+            x = 28 + column * 252
+            y = 285 + row * 53
+            body.extend([
+                f'<rect x="{x}" y="{y}" width="240" height="42" rx="9" fill="#151f33" stroke="#334258"/>',
+                svg_text(x + 12, y + 26, name, 14, "#d5e0f2"),
+                svg_text(x + 201, y + 26, f"{count:,}", 15, "#bba8ff", 700),
+            ])
+        height = 351 + ((len(top) - 1) // 3) * 53
+        description += " Languages by repository: " + ", ".join(f"{name} {count}" for name, count in top)
+    return card(height, "GitHub analytics", description, body)
 
 
 def leetcode_query(query):
