@@ -16,4 +16,4 @@ I’m an AI product engineer building developer tools and software for small bus
 
 ## GitHub analytics
 
-![Animated GitHub contribution skyline, language mix, and activity radar](assets/github-animated-overview.gif)
+![Animated GitHub contribution skyline, language mix, and activity radar](assets/github-animated-overview-smooth.gif)
