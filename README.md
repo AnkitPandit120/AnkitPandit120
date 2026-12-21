@@ -84,11 +84,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- commits:start -->
 
+- [Support monthly period indexes in holiday features](https://github.com/AnkitPandit120/autoxgb/commit/4753190b4eb1661ef69568d79b3be5d21993a632) · `AnkitPandit120/autoxgb` · 2026-12-21
 - [fix(mcp): deduplicate decision evidence references](https://github.com/AnkitPandit120/repowise/commit/1ae25ba8fbd8d3e30894ed27225e0fcbe7dfd4f8) · `AnkitPandit120/repowise` · 2026-12-21
 - [Add a skill for writing architecture decision records](https://github.com/AnkitPandit120/agent-toolbelt/commit/a6947486326202bbec6d399b14c853934c205f5f) · `AnkitPandit120/agent-toolbelt` · 2026-12-21
 - [Add data validation and import fixes to Ankit Pandit’s profile](https://github.com/AnkitPandit120/talent/commit/666a966bd9b9ed8f2cc838b81bc2f03f2f9752df) · `AnkitPandit120/talent` · 2026-12-21
 - [Add LinkedIn contact to Ankit Pandit’s talent profile](https://github.com/AnkitPandit120/talent/commit/f4fc3111a13c51c99ead42ae5f94c1cd7aee5908) · `AnkitPandit120/talent` · 2026-12-21
-- [Add Ankit Pandit to the Esploro Talent directory](https://github.com/AnkitPandit120/talent/commit/99d7783eecedf695ad68bd9cb38446fb6848a412) · `AnkitPandit120/talent` · 2026-12-21
 
 <!-- commits:end -->
 
@@ -98,11 +98,11 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- activity:start -->
 
+- Opened pull request [esploro-group/autoxgb#358](https://github.com/esploro-group/autoxgb/pull/358) · 2026-12-21
+- Commented on [esploro-group/autoxgb#354](https://github.com/esploro-group/autoxgb/issues/354) · 2026-12-21
 - Opened issue [metraflaxtech-png/agent-toolbelt#141](https://github.com/metraflaxtech-png/agent-toolbelt/issues/141) · 2026-12-21
 - Opened issue [esploro-group/autoxgb#354](https://github.com/esploro-group/autoxgb/issues/354) · 2026-12-21
 - Opened issue [123wzx515/t10-novel-reader#13](https://github.com/123wzx515/t10-novel-reader/issues/13) · 2026-12-21
-- Opened pull request [repowise-dev/repowise#7778](https://github.com/repowise-dev/repowise/pull/7778) · 2026-12-21
-- Commented on [repowise-dev/repowise#7774](https://github.com/repowise-dev/repowise/issues/7774) · 2026-12-21
 
 <!-- activity:end -->
 
