@@ -10,6 +10,10 @@ I’m an AI product engineer building developer tools and software for small bus
 - **Fix Real Bugs** is an interactive workshop where you fix bugs drawn from real open-source pull requests. [Try the workshop](https://ankitpandit120.github.io/fix-real-bugs/)
 - **DukaanMate** lets shopkeepers record sales by voice and track stock and customer credit. [View the project](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
 
+## Tech stack
+
+[![My tech stack and LeetCode progress](assets/tech-stack.svg)](https://leetcode.com/u/techsfc/)
+
 ## Recent commits
 
 ![Animated pixel-art desk showing my recent public commits](assets/recent-commits.svg)

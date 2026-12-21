@@ -5,6 +5,7 @@ from urllib.request import Request, urlopen
 
 
 import profile_visuals as visuals
+from stack_visual import render_stack
 
 
 def fetch_events(profile_repo, token):
@@ -46,6 +47,11 @@ def main():
     try:
         leetcode = visuals.leetcode()
         visuals.write_visual("assets/leetcode-progress.svg", visuals.leetcode_card(leetcode))
+        user_data = leetcode["matchedUser"]
+        solved_by_difficulty = {entry["difficulty"]: entry["count"] for entry in user_data["submitStatsGlobal"]["acSubmissionNum"]}
+        solved = solved_by_difficulty["All"]
+        streak = user_data["userCalendar"]["streak"]
+        visuals.write_visual("assets/tech-stack.svg", render_stack(solved, streak))
     except unavailable as error:
         print(f"::warning::Could not refresh LeetCode progress ({type(error).__name__})")
 

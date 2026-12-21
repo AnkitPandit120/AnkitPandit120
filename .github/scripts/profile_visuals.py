@@ -22,7 +22,7 @@ query($user: String!) {
   allQuestionsCount { difficulty count }
   matchedUser(username: $user) {
     submitStatsGlobal { acSubmissionNum { difficulty count submissions } }
-    userCalendar { activeYears }
+    userCalendar { activeYears streak }
   }
   recentAcSubmissionList(username: $user, limit: 5) { title titleSlug timestamp }
 }
