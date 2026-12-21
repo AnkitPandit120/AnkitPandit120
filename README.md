@@ -16,4 +16,4 @@ I’m an AI product engineer building developer tools and software for small bus
 
 ## GitHub analytics
 
-![GitHub contributions, streaks, commits, pull requests, issues, repository stars, and primary languages](assets/github-overview.svg)
+![Animated GitHub contribution skyline, language mix, and activity radar](assets/github-animated-overview.gif)
