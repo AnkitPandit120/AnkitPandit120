@@ -10,6 +10,7 @@ on:
       - .github/workflows/latest-activity.yml
       - .github/scripts/update_activity.py
       - .github/scripts/profile_visuals.py
+      - .github/scripts/room_visual.py
 
 concurrency:
   group: latest-github-activity

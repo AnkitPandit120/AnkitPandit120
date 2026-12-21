@@ -116,7 +116,7 @@ def main():
         events = fetch_events(profile_repo, token)
         updated = replace_section(updated, "activity", render_activity(events, profile_repo))
         commits = visuals.recent_commits(events, profile_repo, token)
-        visuals.write_visual("assets/recent-commits.svg", visuals.commit_card(commits))
+        visuals.write_visual("assets/recent-commits.svg", visuals.commit_card(commits, user))
         updated = replace_section(updated, "commits", visuals.render_commit_links(commits))
     except unavailable as error:
         print(f"::warning::Could not refresh all GitHub activity ({type(error).__name__})")

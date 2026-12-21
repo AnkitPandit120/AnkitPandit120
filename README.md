@@ -30,9 +30,38 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 - **DukaanMate** gives shopkeepers a voice-entry mode for busy hours and a dashboard for sales, stock, and customer credit. [Explore DukaanMate](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
 - **LeetPulse + LeetSeek** puts LeetCode friend tracking and contest leaderboard search in one Chrome extension. [Explore the extension](https://github.com/AnkitPandit120/LeetSeek-user-search-extension)
 
-## GitHub analytics
+---
+
+## GitHub Analytics
+
+<!-- Widths follow each card's aspect ratio (360x195 and 360x190) so both render at the same height. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=AnkitPandit120&hide_border=true&hide_rank=true&card_width=360&theme=github_dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=AnkitPandit120&hide_border=true&hide_rank=true&card_width=360&theme=default" />
+    <img src="https://github-stats-extended.vercel.app/api?username=AnkitPandit120&hide_border=true&hide_rank=true&card_width=360&theme=github_dark" alt="GitHub statistics" width="48.5%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=AnkitPandit120&layout=compact&hide_border=true&card_width=360&langs_count=8&theme=github_dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=AnkitPandit120&layout=compact&hide_border=true&card_width=360&langs_count=8&theme=default" />
+    <img src="https://github-stats-extended.vercel.app/api/top-langs?username=AnkitPandit120&layout=compact&hide_border=true&card_width=360&langs_count=8&theme=github_dark" alt="most used languages" width="49.8%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=AnkitPandit120&hide_border=true&theme=github-dark-blue" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=AnkitPandit120&hide_border=true&theme=default" />
+    <img src="https://streak-stats.demolab.com?user=AnkitPandit120&hide_border=true&theme=github-dark-blue" alt="GitHub contribution streak" width="67%" />
+  </picture>
+</p>
+
+<details>
+<summary>Open individual GitHub stat boxes</summary>
 
 [![GitHub contributions, streaks, commits, pull requests, issues, repository stars, and primary languages](assets/github-overview.svg)](https://github.com/AnkitPandit120?tab=overview)
+
+</details>
 
 ### Contribution snake
 
@@ -42,9 +71,13 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
   <img alt="Animated snake eating squares on my GitHub contribution graph" src="https://raw.githubusercontent.com/AnkitPandit120/AnkitPandit120/refs/heads/output/snake.svg">
 </picture>
 
-## Recent commits
+---
 
-![Animated pixel-art workstation displaying recent public GitHub commits](assets/recent-commits.svg)
+## Recent Commits
+
+<p align="center">
+  <img src="./assets/recent-commits.svg" alt="Pixel-art desk whose monitor streams Ankit's latest commits" width="100%" />
+</p>
 
 <details>
 <summary>Open individual commits</summary>
@@ -73,9 +106,26 @@ Open the workshop, pick **Find the changed array item**, and run the starter. [T
 
 <!-- activity:end -->
 
+---
+
 ## LeetCode
 
+<p align="center">
+  <a href="https://leetcode.com/u/techsfc/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://leetcard.jacoblin.cool/techsfc?theme=dark&ext=activity" />
+      <source media="(prefers-color-scheme: light)" srcset="https://leetcard.jacoblin.cool/techsfc?theme=light&ext=activity" />
+      <img src="https://leetcard.jacoblin.cool/techsfc?theme=dark&ext=activity" alt="LeetCode statistics" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary>Open streaks and practice log</summary>
+
 [![LeetCode progress ring, difficulty bars, max streak, latest streak, and recent accepted solutions](assets/leetcode-progress.svg)](https://leetcode.com/u/techsfc/)
+
+</details>
 
 <details>
 <summary>Open recent LeetCode problems</summary>

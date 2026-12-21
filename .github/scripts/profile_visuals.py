@@ -12,6 +12,8 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+import room_visual
+
 
 REPO_NAME = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
 LEETCODE_USER = "techsfc"
@@ -358,6 +360,8 @@ def recent_commits(events, profile_repo, token):
     commits = []
     seen = set()
     for event in sorted(events, key=lambda event: event["created_at"], reverse=True):
+        if len(seen) >= 24:
+            break
         if not event["public"]:
             continue
         payload = event["payload"]
@@ -391,7 +395,7 @@ def recent_commits(events, profile_repo, token):
         message = (commit["commit"]["message"].splitlines() or [""])[0].strip()
         committed = commit["commit"]["author"]["date"][:10]
         commits.append(Commit(sha, repo, shorten(message or "View commit", 96), committed))
-        if len(commits) == 5:
+        if len(commits) == 12:
             break
     return commits
 
@@ -399,110 +403,17 @@ def recent_commits(events, profile_repo, token):
 def render_commit_links(commits):
     lines = [
         f"- [{markdown_text(commit.subject)}]({commit.url}) · `{commit.repo}` · {commit.date}"
-        for commit in commits
+        for commit in commits[:5]
     ]
     return "\n".join(lines) or "No recent authored commits in the public activity feed."
 
 
-def commit_card(commits):
-    muted, mint, violet = "#a7bdd7", "#83edde", "#c4aeff"
-    body = ["""
-      <style>
-        @media (prefers-reduced-motion: no-preference) {
-          .fan-blades {animation:fan-spin var(--spin) linear infinite}
-          .desk-note {animation:note-wobble 4s ease-in-out infinite}
-          .terminal-caret {animation:cursor-breathe 2s ease-in-out infinite}
-          .commit-feed {animation:commit-scroll 28s steps(var(--commit-lines),end) infinite}
-        }
-        @keyframes fan-spin {to {transform:rotate(360deg)}}
-        @keyframes note-wobble {
-          0%, 100% {transform:translateY(0)}
-          50% {transform:translateY(-6px) rotate(-1deg)}
-        }
-        @keyframes cursor-breathe {50% {opacity:.25}}
-        @keyframes commit-scroll {to {transform:translateY(var(--commit-distance))}}
-        .desk-note {transform-origin:128px 202px}
-      </style>
-      <defs>
-        <clipPath id="commit-screen"><rect x="270" y="96" width="471" height="153"/></clipPath>
-        <path id="desk-fan-blade" d="M0-4L-3-9L-2-15H5L9-10L5-5Z"/>
-        <g id="desk-fan-rotor" fill="#8fe2ec">
-          <use href="#desk-fan-blade"/>
-          <use href="#desk-fan-blade" transform="rotate(90)"/>
-          <use href="#desk-fan-blade" transform="rotate(180)"/>
-          <use href="#desk-fan-blade" transform="rotate(270)"/>
-        </g>
-      </defs>
-      <g aria-hidden="true">
-        <rect x="13" y="13" width="774" height="405" rx="12" fill="#181d36"/>
-        <path d="M13 335H787V418H13Z" fill="#1a2138"/>
-        <path d="M13 386H787M13 405H787M90 386v19m129 0v13m98-32v19m110 0v13m102-32v19m106 0v13m135-32v19" stroke="#30334a" stroke-width="2"/>
-        <rect x="32" y="34" width="221" height="210" fill="#282e50" stroke="#333c61" stroke-width="5"/>
-        <path d="M39 42H246V219H39Z" fill="#151e3a"/>
-        <path d="M39 112l35-16 42 10 38-31 38 1 54-21v45l-42 15-45 7-34 16-48 4-38 23Z" fill="#20364e"/>
-        <path d="M39 151l42-25 39 18 36-39 62 49 28-20v85H39Z" fill="#334773"/>
-        <path d="M39 175l30 5 39-22 48 15 45-18 45 12v52H39Z" fill="#243553"/>
-        <path d="M39 205h207v14H39Z" fill="#1c2945"/>
-        <path d="M145 42v177M39 122h207" stroke="#2b3756" stroke-width="6"/>
-        <path d="M196 58h16v4h4v16h-4v4h-16v-4h-4V62h4Z" fill="#ffd9ab"/>
-        <path d="M60 65h3v3h-3zm34 18h2v2h-2zm35-19h3v3h-3zm36 27h3v3h-3zm64-24h3v3h-3z" fill="#c1ccd8"/>
-        <path d="M46 344h710v15H46Z" fill="#78514a"/>
-        <path d="M46 344h710v4H46Z" fill="#b07c64"/>
-        <path d="M68 359h9v30h-9zm658 0h9v30h-9z" fill="#654243"/>
-        <path d="M82 344v-14h35v14zm95 0v-14h35v14z" fill="#10172a"/>
-        <rect x="62" y="249" width="170" height="90" rx="4" fill="#111a2d" stroke="#515d7d" stroke-width="3"/>
-        <path d="M73 260h148v60H73Z" fill="#17243e" stroke="#344460"/>
-        <path d="M76 323h77v5H76zm112 0h24v5h-24z" fill="#354869"/>
-        <path d="M195 323h17v3h-17z" fill="#a789f7"/>
-        <path d="M68 254h8v2h-8zm149 0h8v2h-8zm-149 77h8v2h-8zm149 0h8v2h-8z" fill="#a1abbb"/>
-        <path d="M246 279h5v50h-5zm5 18h8v6h-8z" fill="#506288"/>
-        <path d="M698 344v-24h23v24zm3-29h17v6h-17z" fill="#bd8d70"/>
-        <path d="M708 317v-21m0 13l-10-8m10 2l9-13" stroke="#70b8a2" stroke-width="3" fill="none"/>
-      </g>
-    """.rstrip()]
-    for x, pace in ((111, "1.55s"), (182, "1.8s")):
-        body.append(f"""
-        <g transform="translate({x} 290)" aria-hidden="true">
-          <circle r="23" fill="#101a2e" stroke="#5e81af" stroke-width="2"/>
-          <circle r="19" fill="none" stroke="#344e70" stroke-width="2"/>
-          <g class="fan-blades" style="--spin:{pace}"><use href="#desk-fan-rotor"/></g>
-          <circle r="4" fill="#415e83" stroke="#bbd9e9" stroke-width="1"/>
-        </g>
-        """.rstrip())
-    body.extend([
-        '<g class="desk-note"><path d="M47 182H198V217H99L90 226V217H47Z" fill="#f2dfba" stroke="#c4956f" stroke-width="2"/>',
-        svg_text(57, 197, "Not for Chinese", 12, "#514252", 700),
-        svg_text(57, 211, "Honeypot", 12, "#845055", 700),
-        '</g>',
-        '<path d="M484 303h49v25h30v15H454v-15h30Z" fill="#3c4565"/>',
-        '<rect x="251" y="46" width="508" height="265" rx="8" fill="#343d61" stroke="#5b6d97" stroke-width="2"/>',
-        '<rect x="262" y="57" width="486" height="233" rx="3" fill="#0c1428"/>',
-        '<path d="M262 87H748" stroke="#283955"/>',
-        '<circle cx="276" cy="72" r="3" fill="#f58a91"/><circle cx="287" cy="72" r="3" fill="#ffd9ab"/><circle cx="298" cy="72" r="3" fill="#83edde"/>',
-        svg_text(310, 76, "ankit@workstation / recent commits", 11, muted),
-    ])
-    if not commits:
-        body.append(svg_text(274, 122, "No recent public commits to show", 13, muted))
-    if commits:
-        body.append(
-            '<g clip-path="url(#commit-screen)">'
-            f'<g class="commit-feed" style="--commit-lines:{len(commits)};--commit-distance:-{30 * len(commits)}px">'
-        )
-        for index, commit in enumerate(commits + commits):
-            y = 111 + index * 30
-            body.extend([
-                svg_text(274, y, commit.sha[:7], 11, mint, 700),
-                svg_text(335, y, shorten(commit.subject, 60), 11, weight=600),
-                svg_text(335, y + 12, shorten(commit.repo.split("/", 1)[1], 40), 10, violet),
-                svg_text(664, y + 12, commit.date, 10, muted),
-            ])
-        body.append('</g></g>')
-    body.extend([
-        svg_text(274, 272, "❯", 14, mint, 700),
-        '<rect class="terminal-caret" x="289" y="263" width="7" height="12" fill="#83edde"/>',
-    ])
-    description = "Animated pixel-art workstation. " + (". ".join(commit.subject for commit in commits) or "No recent public commits")
-    return card(432, "Recent commits", description, body, "ui-monospace, monospace")
+def commit_card(commits, user):
+    log = [
+        {"sha": commit.sha[:7], "repo": commit.repo.split("/", 1)[1], "msg": commit.subject}
+        for commit in reversed(commits)
+    ]
+    return room_visual.build(log, user)
 
 
 def recent_solves(data):
