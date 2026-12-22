@@ -1,6 +1,6 @@
 # <img src="assets/portfolio-logo.png" width="29" alt=""> Ankit Pandit
 
-<img align="right" src="assets/waterlight.webp" width="32%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
+<img align="right" src="assets/waterlight-slow.webp" width="32%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
 
 **AI product engineer · Full-stack developer**
 
