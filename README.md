@@ -1,12 +1,14 @@
 # <img src="assets/portfolio-logo.png" width="29" alt=""> Ankit Pandit
 
-<img align="right" src="assets/waterlight.webp" width="43%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
+<img align="right" src="assets/waterlight.webp" width="32%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
 
 **AI product engineer · Full-stack developer**
 
-I build AI agents, automations, and developer tools.
+I study AI at Newton School of Technology and build software for developers and small businesses.
 
-I study AI at Newton School of Technology and build software for everyday business workflows.
+- **Developer tools** · Browser tests and import diagnostics
+- **AI products** · Competitor research and workflow automation
+- **Full-stack apps** · Voice-first tools for sales and inventory
 
 [ankitpandit.dev ↗](https://ankitpandit.dev/) · [LinkedIn](https://www.linkedin.com/in/ankitpandit1/) · [X](https://x.com/AP0751318571911)
 
