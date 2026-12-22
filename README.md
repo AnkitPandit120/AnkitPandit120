@@ -40,7 +40,7 @@ I study AI at Newton School of Technology and build software for everyday busine
 
 ## GitHub analytics
 
-![Animated GitHub contribution skyline, language mix, and activity radar](assets/contribution-city.webp)
+![Animated GitHub contribution skyline, language mix, and activity radar](assets/contribution-city.svg)
 
 ## Tech stack
 
