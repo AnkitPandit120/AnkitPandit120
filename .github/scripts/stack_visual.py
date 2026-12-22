@@ -21,23 +21,25 @@ ROWS = [
 ]
 VARIANTS = ("diagonal-glow", "row-glow", "icon-pulse", "soft-sweep")
 WIDTH, HEIGHT = 1460, 566
+BACKGROUNDS = {"github-dark": ("#0D1117", "#2A303A"), "indigo-slate": ("#1B1D2D", "#36394D")}
 
 
-def render_stack(solved, streak, variant="diagonal-glow", preview_phase=None):
+def render_stack(solved, streak, variant="diagonal-glow", preview_phase=None, *, background="github-dark"):
     if variant not in VARIANTS:
         raise ValueError(f"Unknown animation variant: {variant}")
+    fill, border = BACKGROUNDS[background]
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title description">',
         '<title id="title">Ankit Pandit’s tech stack</title>',
         '<desc id="description">' + escape("; ".join(f"{category}: " + ", ".join(label for _, label in items) for category, items in ROWS) + f". LeetCode: {solved} solved, {streak}-day max streak.") + '</desc>',
         '<defs><linearGradient id="sweep"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".075"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="ripple-area"><rect x="230" y="40" width="1230" height="464"/></clipPath></defs>',
-        '<rect width="100%" height="100%" fill="#050505"/>',
-        '<path d="M0 26H1460" stroke="#242424"/>',
+        f'<rect width="100%" height="100%" fill="{fill}"/>',
+        f'<path d="M0 26H1460" stroke="{border}"/>',
         '<g font-family="system-ui, sans-serif">',
     ]
 
     def values(f):
-        return ";".join(f"{f(i / 96):.4f}" for i in range(97))
+        return ";".join(f"{f(i / 160):.4f}" for i in range(161))
 
     def animation(attr, f):
         if preview_phase is not None:
@@ -64,7 +66,7 @@ def render_stack(solved, streak, variant="diagonal-glow", preview_phase=None):
             initial = ribbon_path(0 if preview_phase is None else preview_phase, offset)
             ripple = ""
             if preview_phase is None:
-                paths = ";".join(ribbon_path(i / 96, offset) for i in range(97))
+                paths = ";".join(ribbon_path(i / 160, offset) for i in range(161))
                 ripple = f'<animate attributeName="d" values="{paths}" dur="8s" repeatCount="indefinite"/>'
             parts.append(f'<path d="{initial}" stroke="#d9e3eb" stroke-width="{width}" opacity="{opacity}">{ripple}</path>')
         parts.append('</g>')
@@ -84,7 +86,7 @@ def render_stack(solved, streak, variant="diagonal-glow", preview_phase=None):
             if variant == "diagonal-glow":
                 def strength(t):
                     delta = x + 20 - crest(t, y)
-                    main = exp(-(delta / 102) ** 2)
+                    main = exp(-(delta / 113) ** 2)
                     wake = .21 * exp(-((delta + 128) / 78) ** 2)
                     return 1 - (1 - main) * (1 - wake)
 

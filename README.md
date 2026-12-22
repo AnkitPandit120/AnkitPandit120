@@ -1,18 +1,38 @@
-# Ankit Pandit
+# <img src="assets/portfolio-logo.png" width="29" alt=""> Ankit Pandit
 
-I’m an AI product engineer building developer tools and software for small businesses.
+<img align="right" src="assets/waterlight-subject-only.webp" width="43%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
 
-[Portfolio](https://ankitpandit.dev/) · [LinkedIn](https://www.linkedin.com/in/ankitpandit1/)
+**AI product engineer · Full-stack developer**
+
+I build AI agents, automations, and developer tools.
+
+I study AI at Newton School of Technology and build software for everyday business workflows.
+
+[ankitpandit.dev ↗](https://ankitpandit.dev/) · [LinkedIn](https://www.linkedin.com/in/ankitpandit1/) · [X](https://x.com/AP0751318571911)
+
+<br clear="all">
 
 ## Selected projects
 
-- **Bug to Test** turns a browser recording into a Playwright regression test and runs it against the broken and fixed builds. [View the demo](https://github.com/AnkitPandit120/bug-to-test#try-it)
-- **Fix Real Bugs** is an interactive workshop where you fix bugs drawn from real open-source pull requests. [Try the workshop](https://ankitpandit120.github.io/fix-real-bugs/)
-- **DukaanMate** lets shopkeepers record sales by voice and track stock and customer credit. [View the project](https://github.com/AnkitPandit120/Dukaan-Mate-Final)
+<p align="center">
+  <a href="https://spyfolio.tech/"><img width="49%" src="assets/spyfolio.svg" alt="Explore Spyfolio — compare competitors and their pricing"></a>
+</p>
 
-## Tech stack
+<p align="center">
+  <a href="https://dukaan-mate-final.vercel.app/"><img width="49%" src="assets/dukaanmate.svg" alt="Launch DukaanMate — log sales by voice and track stock"></a>
+  <a href="https://www.npmjs.com/package/why-import"><img width="49%" src="assets/why-import.svg" alt="View why-import on npm — trace TypeScript and Node.js import errors"></a>
+</p>
 
-[![My tech stack and LeetCode progress](assets/tech-stack.svg)](https://leetcode.com/u/techsfc/)
+<details>
+<summary><strong>More projects</strong></summary>
+
+<ul>
+  <li><a href="https://github.com/AnkitPandit120/bug-to-test#try-it"><strong>Bug to Test</strong></a> turns a browser recording into a Playwright regression test and verifies the fix.</li>
+  <li><a href="https://ankitpandit120.github.io/fix-real-bugs/"><strong>Fix Real Bugs</strong></a> lets you practice debugging with real open-source pull requests.</li>
+  <li><a href="https://github.com/AnkitPandit120/LeetSeek-user-search-extension"><strong>LeetSeek</strong></a> lets you search for LeetCode users from your browser.</li>
+  <li><a href="https://www.npmjs.com/package/csv-contract"><strong>csv-contract</strong></a> catches breaking changes in CSV imports.</li>
+</ul>
+</details>
 
 ## Recent commits
 
@@ -21,3 +41,7 @@ I’m an AI product engineer building developer tools and software for small bus
 ## GitHub analytics
 
 ![Animated GitHub contribution skyline, language mix, and activity radar](assets/github-animated-overview-smooth.gif)
+
+## Tech stack
+
+[![My tech stack and LeetCode progress](assets/tech-stack.svg)](https://leetcode.com/u/techsfc/)

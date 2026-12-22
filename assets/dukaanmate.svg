@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 338" width="460" height="338">
+<title>DukaanMate — Log sales by voice and track stock.</title>
+<style>
+  @keyframes drift {0%,100% {transform:translateY(3px)} 50% {transform:translateY(-4px)}}
+  @keyframes travel {to {stroke-dashoffset:-100}}
+  .logo {animation:drift 3.9s ease-in-out infinite}
+  .spark {animation:travel 3.6s linear infinite}
+  @media (prefers-reduced-motion:reduce) {.logo,.spark {animation:none}}
+</style>
+<rect width="460" height="338" fill="#0d1117"/>
+<g class="logo"><defs>
+  <path id="zap" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" pathLength="100"/>
+  <linearGradient id="blue" x2=".75" y2="1">
+    <stop stop-color="#8edefe"/><stop offset=".32" stop-color="#0962f6"/>
+    <stop offset=".55" stop-color="#32bdff"/><stop offset=".74" stop-color="#1653e6"/><stop offset="1" stop-color="#76e3ff"/>
+  </linearGradient>
+  <filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.05"/></filter>
+</defs>
+<g transform="translate(140 17) scale(7.5)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <use xlink:href="#zap" stroke="#007cff" stroke-width="2.3" opacity=".64" filter="url(#halo)"/>
+  <use xlink:href="#zap" stroke="#103789" stroke-width="2.25" transform="translate(.32 .29)"/>
+  <use xlink:href="#zap" stroke="#6bbdff" stroke-width="2.05"/>
+  <use xlink:href="#zap" stroke="url(#blue)" stroke-width="1.84"/>
+  <use xlink:href="#zap" stroke="#175ae0" stroke-width="1.13"/>
+  <use xlink:href="#zap" stroke="#75eaff" stroke-width=".37" transform="translate(-.21 -.17)"/>
+  <use class="spark" xlink:href="#zap" stroke="white" stroke-width=".36" stroke-dasharray="6 94"/>
+</g></g>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+  <text x="230" y="246" font-size="31" font-weight="700" fill="#f0f6fc">DukaanMate</text>
+  <text x="230" y="279" font-size="18" fill="#b5bfcb">Log sales by voice and track stock.</text>
+  <text x="230" y="314" font-size="18" font-weight="600" fill="#58a6ff">Launch app ↗</text>
+</g>
+</svg>

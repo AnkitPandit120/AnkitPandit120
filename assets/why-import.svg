@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 338" width="460" height="338">
+<title>why-import — Trace TypeScript and Node.js import errors.</title>
+<style>
+  @keyframes drift {0%,100% {transform:translateY(3px)} 50% {transform:translateY(-4px)}}
+  @keyframes travel {to {stroke-dashoffset:-100}}
+  .logo {animation:drift 3.9s ease-in-out infinite}
+  .spark {animation:travel 3.6s linear infinite}
+  @media (prefers-reduced-motion:reduce) {.logo,.spark {animation:none}}
+</style>
+<rect width="460" height="338" fill="#0d1117"/>
+<g class="logo"><defs>
+  <style>
+    @keyframes openBrackets {
+      0%, 85%, 100% {transform:scaleX(1)}
+      40%, 48% {transform:scaleX(1.11)}
+    }
+    @keyframes shine {
+      0%, 12% {transform:translateX(-78px)}
+      72%, 100% {transform:translateX(78px)}
+    }
+    .brackets {transform-origin:230px 107px}
+    .glint {transform:translateX(-78px)}
+    @media (prefers-reduced-motion:no-preference) {
+      .brackets {animation:openBrackets 3.9s ease-in-out infinite}
+      .glint {animation:shine 3.9s ease-in-out infinite}
+    }
+  </style>
+  <linearGradient id="shineBand">
+    <stop stop-color="#bc7bff" stop-opacity="0"/>
+    <stop offset=".31" stop-color="#ce99ff"/>
+    <stop offset=".52" stop-color="white"/>
+    <stop offset=".69" stop-color="#d8aeff"/>
+    <stop offset="1" stop-color="#bc7bff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="questionMask">
+    <use xlink:href="#query" fill="none" stroke="white" stroke-width="19" stroke-linecap="round"/>
+  </mask>
+  <linearGradient id="violet" x1="0" y1="0" x2=".85" y2="1">
+    <stop stop-color="#faf2ff"/><stop offset=".26" stop-color="#d0a0ff"/>
+    <stop offset=".58" stop-color="#9158ff"/><stop offset=".85" stop-color="#733ce5"/><stop offset="1" stop-color="#b193ff"/>
+  </linearGradient>
+  <path id="brackets" d="M181 57 L131 107 L181 157 M279 57 L329 107 L279 157"/>
+  <path id="query" d="M205 82 C206 49 260 48 260 81 C260 106 230 99 230 124 M230 154 L230 155"/>
+  <linearGradient id="pearl" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#e3dfff"/><stop offset="1" stop-color="#b3a1ff"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="brackets">
+  <use xlink:href="#brackets" stroke="#422085" stroke-width="23" transform="translate(0 7)"/>
+  <use xlink:href="#brackets" stroke="url(#violet)" stroke-width="23"/>
+  <use xlink:href="#brackets" stroke="#f6ecff" opacity=".55" stroke-width="2" transform="translate(0 -7)"/>
+  </g>
+  <use xlink:href="#query" stroke="#6045af" stroke-width="19" transform="translate(0 5)"/>
+  <use xlink:href="#query" stroke="url(#pearl)" stroke-width="19"/>
+  <g mask="url(#questionMask)">
+    <g class="glint">
+      <rect x="208" y="36" width="44" height="145" transform="rotate(17 230 105)" fill="url(#shineBand)"/>
+    </g>
+  </g>
+</g></g>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+  <text x="230" y="246" font-size="31" font-weight="700" fill="#f0f6fc">why-import</text>
+  <text x="230" y="279" font-size="18" fill="#b5bfcb">Trace TypeScript and Node.js import errors.</text>
+  <text x="230" y="314" font-size="18" font-weight="600" fill="#58a6ff">View on npm ↗</text>
+</g>
+</svg>
