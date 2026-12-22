@@ -1,6 +1,6 @@
 # <img src="assets/portfolio-logo.png" width="29" alt=""> Ankit Pandit
 
-<img align="right" src="assets/waterlight-subject-only.webp" width="43%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
+<img align="right" src="assets/waterlight.webp" width="43%" alt="Ankit Pandit’s portrait formed by shimmering water particles">
 
 **AI product engineer · Full-stack developer**
 
@@ -40,7 +40,7 @@ I study AI at Newton School of Technology and build software for everyday busine
 
 ## GitHub analytics
 
-![Animated GitHub contribution skyline, language mix, and activity radar](assets/github-animated-overview-smooth.gif)
+![Animated GitHub contribution skyline, language mix, and activity radar](assets/contribution-city.webp)
 
 ## Tech stack
 
