@@ -1,10 +1,12 @@
 import json
 import os
+from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
 import profile_visuals as visuals
+from city_visual import render_city
 from stack_visual import render_stack
 
 
@@ -36,9 +38,23 @@ def main():
     except unavailable as error:
         print(f"::warning::Could not refresh recent commits ({type(error).__name__})")
 
+    days = None
     try:
-        repos = visuals.public_repositories(user, token)
         days = visuals.calendar_days(user)
+    except unavailable as error:
+        print(f"::warning::Could not fetch the contribution calendar ({type(error).__name__})")
+
+    if days is not None:
+        try:
+            city = Path("assets/contribution-city.svg")
+            visuals.write_visual(city, render_city(city.read_text(encoding="utf-8"), days))
+        except (OSError, ValueError, KeyError) as error:
+            print(f"::warning::Could not refresh the contribution city ({type(error).__name__})")
+
+    try:
+        if days is None:
+            raise ValueError("No contribution calendar available")
+        repos = visuals.public_repositories(user, token)
         totals = visuals.github_totals(user, min(days), token)
         visuals.write_visual("assets/github-overview.svg", visuals.github_card(repos, days, totals))
     except unavailable as error:
