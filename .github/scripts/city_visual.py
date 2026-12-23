@@ -13,9 +13,7 @@ PALETTE = (
     ("#32cdff", "#0e9ce4", "#1166ac"),
 )
 GRID = compile(r'(?ms)^<g class="week"[^\n]*>\n.*?(?=^<g transform="translate\(430 385\) rotate\(22\)">)')
-RECENT = compile(r'(?m)^<text id="recent-city-days"[^
-]*>.*?</text>
-')
+RECENT = compile(r'(?m)^<text id="recent-city-days"[^\n]*>.*?</text>\n')
 TOTAL = compile(r'(class="fill-strong">)[\d,]+(?=</text>)')
 
 
