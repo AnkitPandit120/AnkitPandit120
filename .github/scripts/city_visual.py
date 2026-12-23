@@ -13,6 +13,9 @@ PALETTE = (
     ("#32cdff", "#0e9ce4", "#1166ac"),
 )
 GRID = compile(r'(?ms)^<g class="week"[^\n]*>\n.*?(?=^<g transform="translate\(430 385\) rotate\(22\)">)')
+RECENT = compile(r'(?m)^<text id="recent-city-days"[^
+]*>.*?</text>
+')
 TOTAL = compile(r'(class="fill-strong">)[\d,]+(?=</text>)')
 
 
@@ -36,8 +39,9 @@ def render_city(svg, days):
             sway = min(19, 5 + count * .37) if count else 3.4
             y = 157.18 + 11.55 * (week + lane) - height + sway * sin(-tau * index / 231)
             delay = -6 + 6 * ((week / 60 + lane * .036) % 1)
+            label = f"{day:%b %d}: {count} contributions" if first <= day <= last else "Calendar padding"
             tiles.extend((
-                f'<g transform="translate({x} {y:.2f})">',
+                f'<g transform="translate({x} {y:.2f})"><title>{label}</title>',
                 f'<path fill="{left}" d="M0 0l18 10.392v{height:.2f}l-18 -10.392z"/>',
                 f'<path fill="{right}" d="M18 10.392L36 0v{height:.2f}l-18 10.392z"/>',
                 f'<use xlink:href="#roof" fill="{top}" stroke="#0a2043" stroke-width=".65"/>',
@@ -52,4 +56,11 @@ def render_city(svg, days):
     updated, totals = TOTAL.subn(lambda match: f'{match[1]}{total:,}', updated)
     if grids != 1 or totals != 1:
         raise ValueError("Could not locate the city grid and contribution total")
-    return updated
+    recent_days = [last - timedelta(days=offset) for offset in range(3, -1, -1)]
+    latest = " · ".join(f"{day:%b %d}: {days[day][1]:,}" for day in recent_days)
+    label = f'<text id="recent-city-days" x="560" y="830" font-size="16" opacity=".8">{latest}</text>\n'
+    updated = RECENT.sub("", updated)
+    anchor = '<g transform="scale(1.333333)">'
+    if updated.count(anchor) != 1:
+        raise ValueError("Could not locate the city caption")
+    return updated.replace(anchor, label + anchor)
